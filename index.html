@@ -1,0 +1,3493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecos de la Singularidad — Agujeros Negros | Partículas y Cosmología (UNAL)</title>
+
+    <!-- Tipografías editoriales y de telemetría -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           1. VARIABLES DE DISEÑO DE ALTO CONTRASTE Y RESET EDITORIAL
+           ===================================================================== */
+        :root {
+            --bg-abyss: #030408;
+            --text-primary: #F8F5EE;
+            --text-secondary: #E5E1D8;
+            --text-muted: #CBC6BA;
+            --gold: #F9CB6F;
+            --gold-deep: #E59D2C;
+            --cyan: #8EEAFF;
+            --crimson: #FF6B5B;
+            --violet: #C5A8FF;
+
+            --hairline: rgba(248, 245, 238, 0.18);
+            --hairline-gold: rgba(249, 203, 111, 0.45);
+            --hairline-cyan: rgba(142, 234, 255, 0.42);
+
+            --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.98), 0 3px 14px rgba(0, 0, 0, 0.92), 0 0 26px rgba(3, 5, 10, 0.92);
+            --shadow-body: 0 1px 2px rgba(0, 0, 0, 0.96), 0 2px 10px rgba(0, 0, 0, 0.88);
+
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Space Grotesk', system-ui, sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-abyss);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-abyss);
+            color: var(--text-primary);
+            line-height: 1.72;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: rgba(249, 203, 111, 0.32);
+            color: var(--text-primary);
+        }
+
+        /* =====================================================================
+           2. FONDO VIVO EN TIEMPO REAL + VELO PROTECTOR CINEMATOGRÁFICO
+           ===================================================================== */
+        #cosmos-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            display: block;
+        }
+
+        .cinematic-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 72% 45%, rgba(3, 4, 8, 0.28) 0%, rgba(3, 4, 8, 0.70) 65%, rgba(3, 4, 8, 0.92) 100%),
+                linear-gradient(180deg, rgba(3, 4, 8, 0.72) 0%, rgba(3, 4, 8, 0.38) 22%, rgba(3, 4, 8, 0.38) 78%, rgba(3, 4, 8, 0.86) 100%);
+        }
+
+        /* =====================================================================
+           3. BARRA SUPERIOR FLOTANTE, PROGRESO Y NAVEGACIÓN ORBITAL LATERAL
+           ===================================================================== */
+        .hud-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.05rem clamp(1.25rem, 4vw, 3.5rem);
+            background: linear-gradient(180deg, rgba(3, 4, 8, 0.94) 0%, rgba(3, 4, 8, 0.62) 72%, transparent 100%);
+            backdrop-filter: blur(8px);
+        }
+
+        .top-read-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            z-index: 60;
+            background: linear-gradient(90deg, var(--cyan), var(--gold));
+            box-shadow: 0 0 10px var(--gold);
+            transition: width 0.12s ease-out;
+        }
+
+        .hud-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            text-shadow: var(--shadow-body);
+        }
+
+        .hud-orbit-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--hairline-gold);
+            position: relative;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .hud-orbit-icon::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold);
+        }
+
+        .hud-orbit-icon::after {
+            content: '';
+            position: absolute;
+            width: 36px;
+            height: 1px;
+            background: var(--hairline-gold);
+            transform: rotate(-30deg);
+        }
+
+        .hud-brand-text {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .hud-brand-text strong {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--text-primary);
+        }
+
+        .hud-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.9rem, 2vw, 2.1rem);
+            list-style: none;
+        }
+
+        .hud-links a {
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-shadow: var(--shadow-body);
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .hud-links a:hover,
+        .hud-links a.active {
+            color: var(--gold);
+        }
+
+        .hud-links a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1.5px;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        .hud-pill-btn {
+            background: rgba(5, 7, 13, 0.84);
+            border: 1px solid var(--hairline-gold);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.52rem 1.05rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            backdrop-filter: blur(10px);
+            text-shadow: var(--shadow-body);
+            transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease, transform 0.2s ease;
+        }
+
+        .hud-pill-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(249, 203, 111, 0.14);
+            transform: translateY(-1px);
+        }
+
+        .hud-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* Indicador orbital lateral */
+        .orbital-progress {
+            position: fixed;
+            right: clamp(0.9rem, 2vw, 1.8rem);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 35;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .orbital-track {
+            width: 1px;
+            height: 165px;
+            background: var(--hairline);
+            position: relative;
+        }
+
+        .orbital-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1.5px;
+            height: 0%;
+            background: linear-gradient(180deg, var(--cyan), var(--gold));
+            box-shadow: 0 0 8px var(--gold);
+            transition: height 0.15s ease-out;
+        }
+
+        .orbital-dots {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .orbital-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1.5px solid var(--text-muted);
+            background: var(--bg-abyss);
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+            text-decoration: none;
+        }
+
+        .orbital-dot.active {
+            border-color: var(--gold);
+            background: var(--gold);
+            transform: scale(1.45);
+            box-shadow: 0 0 12px var(--gold);
+        }
+
+        .orbital-label {
+            writing-mode: vertical-rl;
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-shadow: var(--shadow-body);
+        }
+
+        /* =====================================================================
+           4. PANEL DESLIZANTE PARA CARGAR IMÁGENES NASA
+           ===================================================================== */
+        .nasa-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: min(420px, 94vw);
+            z-index: 70;
+            background: rgba(5, 7, 13, 0.96);
+            backdrop-filter: blur(22px);
+            border-left: 1px solid var(--hairline-gold);
+            padding: 2.2rem 1.8rem;
+            transform: translateX(100%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            overflow-y: auto;
+        }
+
+        .nasa-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .drawer-close {
+            background: none;
+            border: 1px solid var(--hairline);
+            border-radius: 999px;
+            padding: 0.35rem 0.9rem;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .drawer-close:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .nasa-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1.5rem 1.2rem;
+            border: 1px dashed var(--hairline-gold);
+            border-radius: 999px;
+            cursor: pointer;
+            text-align: center;
+            background: rgba(249, 203, 111, 0.05);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nasa-upload-label:hover {
+            background: rgba(249, 203, 111, 0.14);
+            border-color: var(--gold);
+        }
+
+        .nasa-file-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .nasa-file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid rgba(248, 245, 238, 0.1);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        .nasa-status-badge {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .nasa-status-badge.loaded {
+            color: var(--gold);
+        }
+
+        /* =====================================================================
+           5. TIPOGRAFÍA EDITORIAL, REBORDES DE LEGIBILIDAD Y VELOS ORGÁNICOS
+           ===================================================================== */
+        main {
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            position: relative;
+            padding: clamp(5.5rem, 11vh, 9rem) clamp(1.25rem, 6vw, 6.2rem);
+            min-height: 100vh;
+        }
+
+        /* Velo radial oscuro difuminado (sin aspecto de caja cuadrada rígida) */
+        .editorial-veil {
+            background: radial-gradient(ellipse at 32% 24%, rgba(9, 13, 23, 0.86) 0%, rgba(5, 7, 13, 0.78) 68%, rgba(5, 7, 13, 0.56) 100%);
+            backdrop-filter: blur(11px);
+            -webkit-backdrop-filter: blur(11px);
+            border-radius: 40px;
+            padding: clamp(1.6rem, 3.5vw, 3rem);
+            box-shadow: 0 24px 75px rgba(0, 0, 0, 0.58);
+        }
+
+        .kicker {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-shadow: var(--shadow-body);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .kicker::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        h1.monumental {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            font-size: clamp(3.4rem, 8.2vw, 7.4rem);
+            line-height: 0.96;
+            letter-spacing: -0.015em;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            text-shadow: var(--shadow-text);
+            -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.65);
+        }
+
+        h1.monumental .accent-line {
+            display: block;
+            font-style: italic;
+            color: var(--gold);
+            -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.72);
+        }
+
+        h2.section-title {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            font-size: clamp(2.5rem, 5.4vw, 4.8rem);
+            line-height: 1.04;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            max-width: 17ch;
+            text-shadow: var(--shadow-text);
+            -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.65);
+        }
+
+        h2.section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        h3.sub-title {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+            line-height: 1.12;
+            color: var(--text-primary);
+            text-shadow: var(--shadow-text);
+        }
+
+        .lead-copy {
+            font-size: clamp(1.04rem, 1.3vw, 1.18rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            text-shadow: var(--shadow-body);
+            max-width: 60ch;
+            margin-top: 1.25rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            text-shadow: var(--shadow-body);
+        }
+
+        .math-chip {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            color: var(--cyan);
+            border-bottom: 1px solid var(--hairline-cyan);
+            padding-bottom: 1px;
+        }
+
+        .gold-highlight {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* =====================================================================
+           6. PORTADA / HERO CINEMATOGRÁFICO
+           ===================================================================== */
+        #hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            padding-top: 6.5rem;
+            padding-bottom: 4.5rem;
+        }
+
+        .hero-inner {
+            max-width: 750px;
+            background: radial-gradient(ellipse at 25% 50%, rgba(5, 7, 13, 0.78) 0%, rgba(5, 7, 13, 0.38) 68%, transparent 100%);
+            padding: clamp(1.2rem, 3vw, 2.4rem) clamp(1.2rem, 3vw, 2.4rem) clamp(1.2rem, 3vw, 2.4rem) 0;
+            border-radius: 36px;
+        }
+
+        .hero-cta {
+            margin-top: 2.3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1.1rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 0.95rem 1.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--hairline-gold);
+            background: rgba(5, 7, 13, 0.80);
+            backdrop-filter: blur(8px);
+            text-shadow: var(--shadow-body);
+            transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease, color 0.35s ease;
+        }
+
+        .hero-cta:hover {
+            background: rgba(249, 203, 111, 0.16);
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .hero-telemetry {
+            position: absolute;
+            left: clamp(1.25rem, 6vw, 6.2rem);
+            right: clamp(1.25rem, 6vw, 6.2rem);
+            bottom: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+            border-top: 1px solid var(--hairline);
+            padding-top: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            color: var(--text-secondary);
+            text-shadow: var(--shadow-body);
+        }
+
+        .hero-telemetry strong {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .scroll-cue {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--cyan);
+        }
+
+        .scroll-line {
+            width: 38px;
+            height: 1.5px;
+            background: var(--cyan);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            animation: slideCue 2.2s infinite ease-in-out;
+        }
+
+        @keyframes slideCue {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* =====================================================================
+           7. SECCIÓN 01: HISTORIA (PRIMERO Y CON TODAS LAS FECHAS COMPLETAS)
+           ===================================================================== */
+        .date-jump-bar {
+            position: sticky;
+            top: 4.5rem;
+            z-index: 30;
+            margin-top: 2.2rem;
+            padding: 0.7rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            border-radius: 999px;
+            background: rgba(5, 7, 13, 0.86);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--hairline);
+        }
+
+        .date-jump-pill {
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .date-jump-pill:hover,
+        .date-jump-pill.active {
+            color: var(--gold);
+            border-color: var(--hairline-gold);
+            background: rgba(249, 203, 111, 0.12);
+        }
+
+        .timeline-flow {
+            position: relative;
+            margin-top: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(3rem, 6vh, 4.8rem);
+        }
+
+        .timeline-flow::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1.5px;
+            background: linear-gradient(180deg, transparent, var(--hairline-gold) 6%, var(--hairline-gold) 94%, transparent);
+            transform: translateX(-50%);
+        }
+
+        .milestone {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(2rem, 4.5vw, 4.5rem);
+            align-items: center;
+            position: relative;
+            scroll-margin-top: 9.5rem;
+        }
+
+        .milestone::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-abyss);
+            border: 2px solid var(--gold);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 16px var(--gold);
+            z-index: 2;
+        }
+
+        .milestone-visual-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .milestone-year-tag {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+            line-height: 0.95;
+            color: var(--gold);
+            text-shadow: var(--shadow-text);
+            letter-spacing: -0.02em;
+        }
+
+        .milestone-content h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+            font-weight: 500;
+            margin: 0.35rem 0 0.85rem;
+            color: var(--text-primary);
+            text-shadow: var(--shadow-text);
+        }
+
+        .milestone-content p {
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .milestone-equation {
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--cyan);
+            letter-spacing: 0.06em;
+        }
+
+        .svg-science-frame {
+            width: 100%;
+            border-radius: 32px;
+            background: radial-gradient(ellipse at 50% 50%, rgba(12, 18, 32, 0.85) 0%, rgba(4, 6, 12, 0.92) 100%);
+            padding: 1.2rem;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .svg-science-frame svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* =====================================================================
+           8. FIGURAS NASA CON MÁSCARAS CIRCULARES/ELÍPTICAS SUAVES
+           ===================================================================== */
+        .nasa-figure {
+            position: relative;
+            margin: 0;
+        }
+
+        .nasa-media-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border-radius: 50% / 14%;
+            -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 64%, transparent 100%);
+            mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 64%, transparent 100%);
+        }
+
+        .nasa-media-frame.circular-mask {
+            aspect-ratio: 1 / 1;
+            max-width: 420px;
+            margin: 0 auto;
+            border-radius: 50%;
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 65%, transparent 100%);
+            mask-image: radial-gradient(circle at 50% 50%, #000 65%, transparent 100%);
+        }
+
+        .nasa-media-frame img,
+        .nasa-media-frame canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+
+        .nasa-figure:hover .nasa-media-frame img {
+            transform: scale(1.04);
+        }
+
+        .nasa-figcaption {
+            margin-top: 0.7rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            text-shadow: var(--shadow-body);
+        }
+
+        .nasa-figcaption strong {
+            color: var(--text-primary);
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        /* =====================================================================
+           9. SECCIÓN 02: FORMACIÓN Y TIPOS (MAPA SVG + ZOOLÓGICO CÓSMICO)
+           ===================================================================== */
+        .stellar-map-container {
+            margin-top: 2.8rem;
+            position: relative;
+        }
+
+        .stellar-svg-wrap {
+            width: 100%;
+            overflow-x: auto;
+            padding: 1rem 0 0.5rem;
+        }
+
+        svg.stellar-map {
+            width: 100%;
+            min-width: 780px;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .map-path-base {
+            fill: none;
+            stroke: rgba(248, 245, 238, 0.22);
+            stroke-width: 2;
+            stroke-dasharray: 5 6;
+        }
+
+        .map-path-glow {
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            opacity: 0.35;
+            transition: opacity 0.4s ease, stroke-width 0.4s ease;
+        }
+
+        .map-path-glow.traversed {
+            opacity: 1;
+            stroke-width: 4.5;
+            filter: drop-shadow(0 0 8px rgba(249, 203, 111, 0.75));
+        }
+
+        .map-ripple {
+            fill: none;
+            stroke: #F9CB6F;
+            stroke-width: 2.2;
+            pointer-events: none;
+            animation: nodeRipple 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes nodeRipple {
+            0% { r: 12; opacity: 0.95; stroke-width: 2.5; }
+            100% { r: 44; opacity: 0; stroke-width: 0.5; }
+        }
+
+        .step-btn.playing {
+            background: rgba(249, 203, 111, 0.22);
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 18px rgba(249, 203, 111, 0.32);
+        }
+
+        .map-node {
+            cursor: pointer;
+        }
+
+        .map-node:focus {
+            outline: none;
+        }
+
+        .map-node-halo {
+            transition: opacity 0.35s ease;
+            opacity: 0.28;
+        }
+
+        .map-node:hover .map-node-halo,
+        .map-node.active .map-node-halo {
+            opacity: 0.7;
+        }
+
+        .map-node.active .map-node-core {
+            stroke: #FFFFFF;
+            stroke-width: 3;
+        }
+
+        .map-node-label {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            letter-spacing: 0.08em;
+            fill: var(--text-primary);
+            text-anchor: middle;
+            text-transform: uppercase;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.98));
+        }
+
+        .map-node-sub {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            fill: var(--gold);
+            text-anchor: middle;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.98));
+        }
+
+        .map-branch-tag {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 0.12em;
+            fill: var(--cyan);
+            text-transform: uppercase;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.98));
+        }
+
+        .map-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0 2rem;
+        }
+
+        .step-btn {
+            background: rgba(5, 7, 13, 0.82);
+            border: 1px solid var(--hairline-gold);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.25rem;
+            border-radius: 999px;
+            cursor: pointer;
+            text-shadow: var(--shadow-body);
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .step-btn:hover {
+            background: rgba(249, 203, 111, 0.16);
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .stage-detail-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+            gap: clamp(2rem, 4.5vw, 4rem);
+            align-items: center;
+        }
+
+        .stage-facts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.4rem 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.3rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .fact-block h4 {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+            text-shadow: var(--shadow-body);
+        }
+
+        .fact-block p {
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        /* Zoológico Cósmico */
+        .zoo-section {
+            margin-top: 5.5rem;
+            padding-top: 3.5rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .zoo-orbits {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 2.2rem;
+            margin: 2.8rem 0 2.2rem;
+        }
+
+        .zoo-circle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            color: var(--text-primary);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .zoo-circle-btn:hover {
+            transform: translateY(-6px);
+        }
+
+        .zoo-ring {
+            border-radius: 50%;
+            border: 1.5px solid var(--hairline);
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle, rgba(249, 203, 111, 0.08) 0%, transparent 70%);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .zoo-ring::after {
+            content: '';
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #161822, #000 72%);
+            border: 1px solid rgba(249, 203, 111, 0.55);
+            box-shadow: 0 0 24px rgba(249, 203, 111, 0.22);
+        }
+
+        .zoo-circle-btn.active .zoo-ring {
+            border-color: var(--gold);
+            box-shadow: 0 0 36px rgba(249, 203, 111, 0.28);
+        }
+
+        .ring-primordial { width: 86px; height: 86px; }
+        .ring-primordial::after { width: 16px; height: 16px; }
+
+        .ring-stellar { width: 124px; height: 124px; }
+        .ring-stellar::after { width: 36px; height: 36px; }
+
+        .ring-intermediate { width: 164px; height: 164px; }
+        .ring-intermediate::after { width: 62px; height: 62px; }
+
+        .ring-supermassive { width: 208px; height: 208px; }
+        .ring-supermassive::after { width: 94px; height: 94px; }
+
+        .zoo-caption {
+            text-align: center;
+            text-shadow: var(--shadow-body);
+        }
+
+        .zoo-caption h4 {
+            font-family: var(--font-serif);
+            font-size: 1.48rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .zoo-caption span {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+        }
+
+        /* =====================================================================
+           10. SECCIÓN 03: HORIZONTE DE SUCESOS, ANATOMÍA Y CALCULADOR r_s
+           ===================================================================== */
+        .anatomy-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+            gap: clamp(2rem, 5vw, 4.5rem);
+            align-items: center;
+            margin-top: 2.8rem;
+        }
+
+        .anatomy-svg {
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .anatomy-part {
+            cursor: pointer;
+            transition: opacity 0.4s ease, filter 0.4s ease;
+        }
+
+        .anatomy-svg.has-selection .anatomy-part {
+            opacity: 0.2;
+            filter: saturate(0.3);
+        }
+
+        .anatomy-svg.has-selection .anatomy-part:hover {
+            opacity: 0.65;
+            filter: saturate(0.85);
+        }
+
+        .anatomy-svg.has-selection .anatomy-part.active,
+        .anatomy-part.active {
+            opacity: 1;
+            filter: drop-shadow(0 0 14px rgba(249, 203, 111, 0.9));
+        }
+
+        .anatomy-svg.has-selection .anatomy-part[data-part="jets"].active,
+        .anatomy-svg.has-selection .anatomy-part[data-part="photon"].active {
+            filter: drop-shadow(0 0 16px rgba(142, 234, 255, 0.95));
+        }
+
+        .anatomy-svg.has-selection .anatomy-part[data-part="singularity"].active {
+            filter: drop-shadow(0 0 18px rgba(255, 107, 91, 0.98));
+        }
+
+        .anatomy-part .anatomy-active-halo {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .anatomy-part.active .anatomy-active-halo {
+            opacity: 1;
+            animation: anatomyPulse 2.4s ease-in-out infinite;
+        }
+
+        .anatomy-part.active .anatomy-stroke-boost {
+            stroke-width: 4;
+        }
+
+        .anatomy-part .anatomy-label {
+            transition: opacity 0.35s ease;
+        }
+
+        .anatomy-part.active .anatomy-label {
+            font-weight: 700;
+        }
+
+        @keyframes anatomyPulse {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 1; }
+        }
+
+        .anatomy-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .pill-tab {
+            background: rgba(5, 7, 13, 0.80);
+            border: 1px solid var(--hairline);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            text-shadow: var(--shadow-body);
+            transition: all 0.25s ease;
+        }
+
+        .pill-tab:hover,
+        .pill-tab.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(249, 203, 111, 0.14);
+        }
+
+        .rs-tool {
+            margin-top: 4rem;
+        }
+
+        .rs-result-bar {
+            margin-top: 1.6rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            padding: 1.4rem 0;
+            border-top: 1px solid var(--hairline);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .rs-stat span {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 0.3rem;
+        }
+
+        .rs-stat strong {
+            font-family: var(--font-serif);
+            font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+            font-weight: 500;
+            color: var(--text-primary);
+            text-shadow: var(--shadow-text);
+        }
+
+        /* =====================================================================
+           11. SECCIÓN 04: LABORATORIO DE DILATACIÓN TEMPORAL
+           ===================================================================== */
+        .dilation-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+            gap: clamp(2rem, 5vw, 4.5rem);
+            align-items: center;
+            margin-top: 2.5rem;
+        }
+
+        .clocks-stage {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+
+        .orbital-clock {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .clock-dial {
+            width: 158px;
+            height: 158px;
+            border-radius: 50%;
+            border: 1.5px solid var(--hairline);
+            background: radial-gradient(circle, rgba(10, 14, 24, 0.85) 0%, rgba(3, 4, 8, 0.95) 100%);
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .clock-dial.near-horizon {
+            border-color: var(--redshift-color, var(--gold));
+            box-shadow: 0 0 36px var(--redshift-glow, rgba(249, 203, 111, 0.25));
+        }
+
+        .clock-hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            width: 2px;
+            height: 60px;
+            background: var(--text-primary);
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(0deg);
+        }
+
+        .clock-dial.near-horizon .clock-hand {
+            background: var(--redshift-color, var(--gold));
+        }
+
+        .clock-center {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            z-index: 2;
+        }
+
+        .clock-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .clock-value {
+            font-family: var(--font-mono);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            text-shadow: var(--shadow-body);
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .slider-distance-val {
+            font-size: 1.38rem;
+            color: var(--gold);
+            text-shadow: var(--shadow-body);
+        }
+
+        input[type="range"].cosmic-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 35%, var(--cyan) 100%);
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"].cosmic-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-abyss);
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 0 16px var(--gold);
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"].cosmic-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .spectrum-wrap {
+            margin: 1.5rem 0;
+        }
+
+        .spectrum-bar {
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #58B8FF 0%, #8EEAFF 22%, #F9CB6F 50%, #FF6B5B 76%, #5A0B0B 92%, #120202 100%);
+            position: relative;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(248, 245, 238, 0.2);
+        }
+
+        .spectrum-marker {
+            position: absolute;
+            top: 50%;
+            left: 15%;
+            width: 14px;
+            height: 18px;
+            border-radius: 4px;
+            background: #FFFFFF;
+            border: 2px solid #000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px #fff;
+            transition: left 0.15s ease-out;
+        }
+
+        .telemetry-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+            padding: 1.3rem 0;
+            border-top: 1px solid var(--hairline);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .telemetry-item span {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 0.3rem;
+        }
+
+        .telemetry-item strong {
+            font-family: var(--font-mono);
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-shadow: var(--shadow-body);
+        }
+
+        .analogy-live {
+            margin-top: 1.3rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.34rem;
+            line-height: 1.45;
+            color: var(--text-primary);
+            text-shadow: var(--shadow-text);
+        }
+
+        /* =====================================================================
+           12. PIE DE PÁGINA EDITORIAL
+           ===================================================================== */
+        footer.editorial-footer {
+            position: relative;
+            z-index: 10;
+            padding: 5rem clamp(1.25rem, 6vw, 6.2rem) 3.5rem;
+            border-top: 1px solid var(--hairline);
+            background: linear-gradient(180deg, rgba(3, 4, 8, 0.68) 0%, rgba(3, 4, 8, 0.96) 100%);
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-refs {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-refs li {
+            padding-left: 1rem;
+            border-left: 1.5px solid var(--hairline-gold);
+        }
+
+        .footer-bottom {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* =====================================================================
+           13. RESPONSIVIDAD MÓVIL Y TABLET
+           ===================================================================== */
+        @media (max-width: 980px) {
+            .hud-links, .orbital-progress { display: none; }
+            .stage-detail-grid,
+            .anatomy-grid,
+            .dilation-grid,
+            .milestone,
+            footer.editorial-footer {
+                grid-template-columns: 1fr;
+            }
+            .stage-facts-grid,
+            .rs-result-bar,
+            .telemetry-row {
+                grid-template-columns: 1fr;
+            }
+            .timeline-flow::before,
+            .milestone::before {
+                display: none;
+            }
+            .date-jump-bar {
+                position: static;
+                border-radius: 24px;
+            }
+            .hero-telemetry {
+                position: static;
+                margin-top: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE PROGRESO SUPERIOR -->
+    <div class="top-read-bar" id="top-read-bar" aria-hidden="true"></div>
+
+    <!-- FONDO VIVO EN TIEMPO REAL -->
+    <canvas id="cosmos-bg" aria-hidden="true"></canvas>
+    <div class="cinematic-vignette" aria-hidden="true"></div>
+
+    <!-- BARRA SUPERIOR FLOTANTE Y MINIMALISTA (ORDEN: HISTORIA PRIMERO) -->
+    <header class="hud-top">
+        <a href="#hero" class="hud-brand">
+            <span class="hud-orbit-icon" aria-hidden="true"></span>
+            <span class="hud-brand-text">
+                <strong>SINGULARIDAD</strong>
+                PARTÍCULAS Y COSMOLOGÍA · UNAL
+            </span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+            <ul class="hud-links">
+                <li><a href="#historia" data-nav="historia">01 · Historia</a></li>
+                <li><a href="#formacion" data-nav="formacion">02 · Formación y Tipos</a></li>
+                <li><a href="#horizonte" data-nav="horizonte">03 · Horizonte de Sucesos</a></li>
+                <li><a href="#tiempo" data-nav="tiempo">04 · Dilatación Temporal</a></li>
+            </ul>
+        </nav>
+
+        <button class="hud-pill-btn" id="open-nasa-drawer" type="button">
+            <span class="hud-pill-dot"></span>
+            <span>Cargar imágenes NASA (<span id="nasa-count">0</span>/5)</span>
+        </button>
+    </header>
+
+    <!-- INDICADOR ORBITAL LATERAL -->
+    <aside class="orbital-progress" aria-label="Progreso de lectura">
+        <div class="orbital-track">
+            <div class="orbital-fill" id="orbital-fill"></div>
+            <div class="orbital-dots">
+                <a href="#hero" class="orbital-dot active" data-dot="hero" title="Portada"></a>
+                <a href="#historia" class="orbital-dot" data-dot="historia" title="01. Historia"></a>
+                <a href="#formacion" class="orbital-dot" data-dot="formacion" title="02. Formación y Tipos"></a>
+                <a href="#horizonte" class="orbital-dot" data-dot="horizonte" title="03. Horizonte de Sucesos"></a>
+                <a href="#tiempo" class="orbital-dot" data-dot="tiempo" title="04. Dilatación Temporal"></a>
+            </div>
+        </div>
+        <span class="orbital-label" id="orbital-section-name">00 · PORTADA</span>
+    </aside>
+
+    <!-- PANEL DESLIZANTE PARA IMÁGENES NASA -->
+    <aside class="nasa-drawer" id="nasa-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <span class="kicker" style="margin:0;">Archivo Visual NASA</span>
+            <button class="drawer-close" id="close-nasa-drawer" type="button">Cerrar ×</button>
+        </div>
+
+        <p style="font-size: 0.9rem;">
+            La página busca automáticamente tus 5 imágenes en <span class="math-chip">./imagenes/</span> y en el mismo directorio. Si las tienes en otra carpeta, selecciónalas aquí para montarlas al instante:
+        </p>
+
+        <label class="nasa-upload-label" for="nasa-file-input">
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);">
+                Seleccionar archivos desde tu PC
+            </span>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">
+                Múltiple · .jpg, .jpeg, .png, .webp, .gif
+            </span>
+        </label>
+        <input type="file" id="nasa-file-input" accept="image/*" multiple hidden>
+
+        <ul class="nasa-file-list" id="nasa-file-list"></ul>
+    </aside>
+
+    <main>
+        <!-- ===================================================================
+             PORTADA (HERO)
+             =================================================================== -->
+        <section id="hero" data-scene="hero">
+            <div class="hero-inner">
+                <span class="kicker">Partículas y Cosmología · Universidad Nacional de Colombia</span>
+                <h1 class="monumental">
+                    ECOS DE LA
+                    <span class="accent-line">SINGULARIDAD</span>
+                </h1>
+                <p class="lead-copy">
+                    Los agujeros negros no son "aspiradoras cósmicas" que devoran todo a su paso: son los laboratorios más extremos de la naturaleza, el punto exacto donde la <strong>Relatividad General</strong> de Einstein y la <strong>Física de Partículas</strong> chocan de frente.
+                </p>
+                <a href="#historia" class="hero-cta">
+                    <span>Iniciar el recorrido: Historia</span>
+                    <span aria-hidden="true">↘</span>
+                </a>
+            </div>
+
+            <div class="hero-telemetry">
+                <span>RADIO DE SCHWARZSCHILD · <strong>r<sub>s</sub> = 2GM / c²</strong></span>
+                <span>LÍMITE CAUSAL · <strong>c = 299 792 458 m/s</strong></span>
+                <span class="scroll-cue">
+                    <span>DESPLAZA PARA EXPLORAR</span>
+                    <span class="scroll-line"></span>
+                </span>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECCIÓN 01: HISTORIA (PRIMERO Y CON LAS 6 FECHAS SIEMPRE COMPLETAS)
+             =================================================================== -->
+        <section id="historia" data-scene="historia">
+            <div>
+                <span class="kicker">01 / Historia de la Cosmología</span>
+                <h2 class="section-title">De la <em>Especulación</em> a la Primera Fotografía</h2>
+                <p class="lead-copy">
+                    Más de dos siglos de física teórica, simulaciones computacionales y radioastronomía planetaria transformaron una curiosidad matemática en una realidad observada directamente. Explora los seis hitos fundamentales:
+                </p>
+            </div>
+
+            <!-- Barra interactiva de salto rápido entre las 6 fechas (sin ocultar ninguna) -->
+            <nav class="date-jump-bar" aria-label="Navegación rápida de hitos históricos">
+                <a href="#hito-1783" class="date-jump-pill active" data-hito="hito-1783">1783</a>
+                <a href="#hito-1915" class="date-jump-pill" data-hito="hito-1915">1915–1916</a>
+                <a href="#hito-1967" class="date-jump-pill" data-hito="hito-1967">1967–1974</a>
+                <a href="#hito-1979" class="date-jump-pill" data-hito="hito-1979">1979 &amp; 2014</a>
+                <a href="#hito-2015" class="date-jump-pill" data-hito="hito-2015">2015 · LIGO</a>
+                <a href="#hito-2019" class="date-jump-pill" data-hito="hito-2019">2019 &amp; 2022 · EHT</a>
+            </nav>
+
+            <div class="timeline-flow">
+                <!-- HITO 1: 1783 -->
+                <article class="milestone" id="hito-1783">
+                    <div class="milestone-visual-col">
+                        <span class="milestone-year-tag">1783</span>
+                        <div class="svg-science-frame">
+                            <svg viewBox="0 0 420 230" role="img" aria-label="Diagrama científico: trayectorias de luz curvadas regresando a una estrella oscura newtoniana">
+                                <defs>
+                                    <radialGradient id="darkStarGrad" cx="45%" cy="45%" r="55%">
+                                        <stop offset="0%" stop-color="#1E2433"/>
+                                        <stop offset="70%" stop-color="#05070D"/>
+                                        <stop offset="100%" stop-color="#000000"/>
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="210" cy="115" r="95" fill="none" stroke="rgba(249,203,111,0.18)" stroke-dasharray="4 5"/>
+                                <circle cx="210" cy="115" r="46" fill="url(#darkStarGrad)" stroke="#F9CB6F" stroke-width="2"/>
+                                <!-- Rayos de luz que intentan escapar y regresan -->
+                                <path d="M 210 69 C 245 20, 295 45, 250 92" fill="none" stroke="#8EEAFF" stroke-width="2"/>
+                                <path d="M 210 69 C 175 20, 125 45, 170 92" fill="none" stroke="#8EEAFF" stroke-width="2"/>
+                                <path d="M 210 161 C 250 212, 300 185, 252 138" fill="none" stroke="#F9CB6F" stroke-width="2"/>
+                                <path d="M 210 161 C 170 212, 120 185, 168 138" fill="none" stroke="#F9CB6F" stroke-width="2"/>
+                                <text x="210" y="119" text-anchor="middle" fill="#F8F5EE" font-family="Space Mono" font-size="10">vₑ &gt; c</text>
+                                <text x="210" y="218" text-anchor="middle" fill="#8EEAFF" font-family="Space Mono" font-size="10">RAYOS DE LUZ ATRAPADOS POR GRAVEDAD NEWTONIANA</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="milestone-content editorial-veil">
+                        <span class="kicker" style="margin-bottom:0.4rem;">Las "Estrellas Oscuras"</span>
+                        <h3>John Michell y Pierre-Simon Laplace</h3>
+                        <p>
+                            Usando únicamente la mecánica newtoniana y la ecuación de velocidad de escape (<span class="math-chip">v = √(2GM / R)</span>), el reverendo y geólogo inglés John Michell (1783) —y de forma independiente Pierre-Simon Laplace en 1796— propusieron que un astro lo suficientemente masivo y compacto tendría una velocidad de escape superior a la de la luz, volviéndose completamente invisible para el resto del universo.
+                        </p>
+                        <div class="milestone-equation">v_escape = √(2GM / R) ≥ c  →  Estrella Oscura</div>
+                    </div>
+                </article>
+
+                <!-- HITO 2: 1915-1916 -->
+                <article class="milestone" id="hito-1915">
+                    <div class="milestone-content editorial-veil">
+                        <span class="kicker" style="margin-bottom:0.4rem;">Relatividad General</span>
+                        <h3>Albert Einstein y Karl Schwarzschild</h3>
+                        <p>
+                            En 1915, Albert Einstein reformuló la gravedad no como una fuerza a distancia, sino como la curvatura del tejido del espaciotiempo. Meses después, desde las trincheras de la Primera Guerra Mundial, el físico alemán Karl Schwarzschild halló la primera solución exacta a las ecuaciones de Einstein para una masa esférica, revelando la frontera crítica hoy conocida como el <span class="math-chip">Radio de Schwarzschild</span>.
+                        </p>
+                        <div class="milestone-equation">G_μν = (8πG / c⁴) T_μν   |   r_s = 2GM / c²</div>
+                    </div>
+
+                    <div class="milestone-visual-col">
+                        <span class="milestone-year-tag">1915–1916</span>
+                        <div class="svg-science-frame">
+                            <svg viewBox="0 0 420 230" role="img" aria-label="Diagrama científico: pozo gravitacional de Einstein y radio de Schwarzschild">
+                                <!-- Malla curvada -->
+                                <path d="M 30 65 Q 150 68, 178 145 T 210 205 T 242 145 Q 270 68, 390 65" fill="none" stroke="#F9CB6F" stroke-width="2"/>
+                                <path d="M 55 50 Q 155 56, 182 135 T 210 198 T 238 135 Q 265 56, 365 50" fill="none" stroke="rgba(142,234,255,0.55)" stroke-width="1.4"/>
+                                <ellipse cx="210" cy="65" rx="180" ry="22" fill="none" stroke="rgba(248,245,238,0.22)"/>
+                                <ellipse cx="210" cy="118" rx="68" ry="12" fill="none" stroke="#8EEAFF" stroke-width="1.8" stroke-dasharray="4 4"/>
+                                <!-- Línea de radio rs -->
+                                <line x1="210" y1="118" x2="278" y2="118" stroke="#F9CB6F" stroke-width="2"/>
+                                <circle cx="210" cy="118" r="4" fill="#F9CB6F"/>
+                                <text x="244" y="110" text-anchor="middle" fill="#F9CB6F" font-family="Space Mono" font-size="11">rₛ</text>
+                                <text x="210" y="220" text-anchor="middle" fill="#8EEAFF" font-family="Space Mono" font-size="10">POZO GRAVITACIONAL Y HORIZONTE rₛ = 2GM/c²</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- HITO 3: 1967-1974 -->
+                <article class="milestone" id="hito-1967">
+                    <div class="milestone-visual-col">
+                        <span class="milestone-year-tag">1967–1974</span>
+                        <div class="svg-science-frame">
+                            <svg viewBox="0 0 420 230" role="img" aria-label="Diagrama científico: pares virtuales partícula-antipartícula y Radiación de Hawking en el horizonte">
+                                <circle cx="210" cy="125" r="68" fill="#000000" stroke="#F9CB6F" stroke-width="2.5"/>
+                                <circle cx="210" cy="125" r="78" fill="none" stroke="rgba(142,234,255,0.35)" stroke-dasharray="3 4"/>
+                                <!-- Par cuántico 1 -->
+                                <path d="M 272 82 Q 292 52, 338 38" fill="none" stroke="#8EEAFF" stroke-width="2.2"/>
+                                <circle cx="338" cy="38" r="5" fill="#8EEAFF"/>
+                                <path d="M 272 82 Q 252 96, 232 114" fill="none" stroke="#FF6B5B" stroke-width="2" stroke-dasharray="4 3"/>
+                                <circle cx="232" cy="114" r="4.5" fill="#FF6B5B"/>
+                                <!-- Par cuántico 2 -->
+                                <path d="M 148 82 Q 124 52, 82 40" fill="none" stroke="#8EEAFF" stroke-width="2.2"/>
+                                <circle cx="82" cy="40" r="5" fill="#8EEAFF"/>
+                                <path d="M 148 82 Q 168 98, 188 114" fill="none" stroke="#FF6B5B" stroke-width="2" stroke-dasharray="4 3"/>
+                                <circle cx="188" cy="114" r="4.5" fill="#FF6B5B"/>
+                                <text x="342" y="26" text-anchor="middle" fill="#8EEAFF" font-family="Space Mono" font-size="9.5">ESCAPA (+E)</text>
+                                <text x="210" y="130" text-anchor="middle" fill="#F9CB6F" font-family="Space Mono" font-size="10">HORIZONTE</text>
+                                <text x="210" y="218" text-anchor="middle" fill="#C5A8FF" font-family="Space Mono" font-size="10">FLUCTUACIONES CUÁNTICAS · RADIACIÓN DE HAWKING</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="milestone-content editorial-veil">
+                        <span class="kicker" style="margin-bottom:0.4rem;">El Nombre y la Cuántica del Horizonte</span>
+                        <h3>John Wheeler, Roger Penrose y Stephen Hawking</h3>
+                        <p>
+                            En 1967, John Archibald Wheeler popularizó el término <strong>"agujero negro"</strong>, mientras los teoremas de singularidad de Penrose y Hawking demostraron que el colapso gravitacional era una consecuencia inevitable de la Relatividad General. En 1974, Hawking combinó física de partículas cuánticas con relatividad para predecir la <strong>Radiación de Hawking</strong>: pares virtuales partícula-antipartícula cerca del horizonte permiten que los agujeros negros emitan radiación y se evaporen lentamente.
+                        </p>
+                        <div class="milestone-equation">T_H = ħc³ / (8π G M k_B)  →  Evaporación cuántica</div>
+                    </div>
+                </article>
+
+                <!-- HITO 4: 1979 y 2014 -->
+                <article class="milestone" id="hito-1979">
+                    <div class="milestone-content editorial-veil">
+                        <span class="kicker" style="margin-bottom:0.4rem;">De las Ecuaciones a la Pantalla</span>
+                        <h3>Jean-Pierre Luminet e Interstellar</h3>
+                        <p>
+                            En 1979, el astrofísico francés Jean-Pierre Luminet calculó con una computadora IBM y dibujó a mano la primera visualización realista de un disco de acreción deformado por la gravedad. Treinta y cinco años después, en 2014, el físico Kip Thorne y el equipo de <em>Interstellar</em> integraron ecuaciones geodésicas de la Relatividad General para renderizar a <strong>Gargantúa</strong>, revelando el halo luminoso superior e inferior causado por el lente gravitacional.
+                        </p>
+                        <div class="milestone-equation">Trazado de rayos geodésicos en métrica de Kerr</div>
+                    </div>
+
+                    <div class="milestone-visual-col">
+                        <span class="milestone-year-tag">1979 &amp; 2014</span>
+                        <figure class="nasa-figure">
+                            <div class="nasa-media-frame" data-nasa-slot="bh_accretiondisk_sim_stationary_websize"></div>
+                            <figcaption class="nasa-figcaption">
+                                <strong>Simulación relativista · Disco de acreción</strong>
+                                <span>NASA Goddard / Jeremy Schnittman</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <!-- HITO 5: 2015 -->
+                <article class="milestone" id="hito-2015">
+                    <div class="milestone-visual-col">
+                        <span class="milestone-year-tag">2015</span>
+                        <figure class="nasa-figure">
+                            <div class="nasa-media-frame" data-nasa-slot="blackholebinarysimulation_face-on_full"></div>
+                            <figcaption class="nasa-figcaption">
+                                <strong>Fusión de agujeros negros binarios</strong>
+                                <span>NASA Goddard / LIGO</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="milestone-content editorial-veil">
+                        <span class="kicker" style="margin-bottom:0.4rem;">Escuchando el Espaciotiempo</span>
+                        <h3>LIGO y las Ondas Gravitacionales (GW150914)</h3>
+                        <p>
+                            El 14 de septiembre de 2015, los interferómetros láser de LIGO detectaron por primera vez ondas gravitacionales directas: vibraciones minúsculas del tejido del espaciotiempo producidas por dos agujeros negros estelares orbitando en espiral y fusionándose a 1 300 millones de años luz. Por primera vez, la humanidad pudo "oír" colisiones cósmicas completamente oscuras.
+                        </p>
+                        <div class="milestone-equation">GW150914 · 36 M☉ + 29 M☉ → 62 M☉ + 3 M☉c² en ondas</div>
+                    </div>
+                </article>
+
+                <!-- HITO 6: 2019 y 2022 -->
+                <article class="milestone" id="hito-2019">
+                    <div class="milestone-content editorial-veil">
+                        <span class="kicker" style="margin-bottom:0.4rem;">La Primera Fotografía Real</span>
+                        <h3>Event Horizon Telescope: M87* y Sagitario A*</h3>
+                        <p>
+                            Sincronizando radiotelescopios alrededor del planeta mediante interferometría de muy larga base (VLBI) —creando un telescopio virtual del tamaño de la Tierra—, el EHT capturó en 2019 la sombra y el anillo brillante asimétrico del agujero negro supermasivo <strong>M87*</strong> (6 500 millones de masas solares, a 55 millones de años luz) y en 2022 el de <strong>Sagitario A*</strong>, en el centro de nuestra Vía Láctea.
+                        </p>
+                        <div class="milestone-equation">Resolución angular: ~20 microsegundos de arco (λ = 1.3 mm)</div>
+                    </div>
+
+                    <div class="milestone-visual-col">
+                        <span class="milestone-year-tag">2019 &amp; 2022</span>
+                        <figure class="nasa-figure">
+                            <div class="nasa-media-frame circular-mask" data-nasa-slot="M87"></div>
+                            <figcaption class="nasa-figcaption">
+                                <strong>M87* · Primera imagen directa de la sombra</strong>
+                                <span>Event Horizon Telescope / NASA</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECCIÓN 02: FORMACIÓN Y TIPOS (MAPA INTERACTIVO + ZOOLÓGICO)
+             =================================================================== -->
+        <section id="formacion" data-scene="formacion">
+            <div>
+                <span class="kicker">02 / Formación y Tipos</span>
+                <h2 class="section-title">Recorrido de la <em>Vida</em> de una Estrella</h2>
+                <p class="lead-copy">
+                    Haz clic en cada estación del mapa orbital para seguir la batalla cósmica entre la gravedad y las fuerzas cuánticas, hasta la bifurcación decisiva tras la Supernova Tipo II que define si el núcleo sobrevive como estrella de neutrones o colapsa en un agujero negro.
+                </p>
+            </div>
+
+            <!-- MAPA INTERACTIVO SVG CON BIFURCACIÓN REAL Y PULSO VIAJERO -->
+            <div class="stellar-map-container">
+                <div class="stellar-svg-wrap">
+                    <svg class="stellar-map" viewBox="0 0 1000 320" role="img" aria-label="Mapa interactivo del recorrido de la vida de una estrella masiva con bifurcación hacia estrella de neutrones o agujero negro">
+                        <defs>
+                            <filter id="glow-gold" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="5" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                            <linearGradient id="grad-main" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#8EEAFF"/>
+                                <stop offset="45%" stop-color="#FF6B5B"/>
+                                <stop offset="100%" stop-color="#F9CB6F"/>
+                            </linearGradient>
+                            <linearGradient id="grad-branch-a" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#F9CB6F"/>
+                                <stop offset="100%" stop-color="#C5A8FF"/>
+                            </linearGradient>
+                            <linearGradient id="grad-branch-b" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#F9CB6F"/>
+                                <stop offset="100%" stop-color="#FF6B5B"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Sendero base y luminoso dividido en curvas Bézier individuales por tramo -->
+                        <path class="map-path-base" d="M 85,175 C 155,122 210,122 275,155"/>
+                        <path class="map-path-base" d="M 275,155 C 340,188 400,192 465,165"/>
+                        <path class="map-path-base" d="M 465,165 C 530,138 585,140 650,165"/>
+                        <path class="map-path-base" d="M 650,165 C 735,135 795,75 895,75"/>
+                        <path class="map-path-base" d="M 650,165 C 735,195 795,255 895,255"/>
+
+                        <path id="edge-nebula-blue" class="map-path-glow" stroke="url(#grad-main)" d="M 85,175 C 155,122 210,122 275,155"/>
+                        <path id="edge-blue-red" class="map-path-glow" stroke="url(#grad-main)" d="M 275,155 C 340,188 400,192 465,165"/>
+                        <path id="edge-red-supernova" class="map-path-glow" stroke="url(#grad-main)" d="M 465,165 C 530,138 585,140 650,165"/>
+                        <path id="edge-supernova-neutron" class="map-path-glow" stroke="url(#grad-branch-a)" d="M 650,165 C 735,135 795,75 895,75"/>
+                        <path id="edge-supernova-blackhole" class="map-path-glow" stroke="url(#grad-branch-b)" d="M 650,165 C 735,195 795,255 895,255"/>
+
+                        <text class="map-branch-tag" x="772" y="102" text-anchor="middle">Núcleo 1.4 – 2.2 M☉</text>
+                        <text class="map-branch-tag" x="772" y="246" text-anchor="middle" style="fill: #F9CB6F;">Núcleo &gt; 2.5 – 3 M☉</text>
+
+                        <!-- Capas dinámicas para ondas expansivas, estela de cometa y partícula viajera -->
+                        <g id="map-ripple-group"></g>
+                        <g id="map-trail-group"></g>
+                        <circle id="map-traveler" cx="85" cy="175" r="7.5" fill="#FFFFFF" filter="url(#glow-gold)"/>
+
+                        <!-- NODO 1: Nebulosa Molecular -->
+                        <g class="map-node active" data-stage="nebula" tabindex="0" role="button" aria-label="Nodo 1: Nebulosa Molecular">
+                            <circle class="map-node-halo" cx="85" cy="175" r="28" fill="#8EEAFF"/>
+                            <circle class="map-node-core" cx="85" cy="175" r="13" fill="#0B1320" stroke="#8EEAFF" stroke-width="2.5"/>
+                            <text class="map-node-label" x="85" y="218">01 · Nebulosa</text>
+                            <text class="map-node-sub" x="85" y="235">El Despertar</text>
+                        </g>
+
+                        <!-- NODO 2: Supergigante Azul -->
+                        <g class="map-node" data-stage="blue" tabindex="0" role="button" aria-label="Nodo 2: Supergigante Azul">
+                            <circle class="map-node-halo" cx="275" cy="155" r="30" fill="#58B8FF"/>
+                            <circle class="map-node-core" cx="275" cy="155" r="15" fill="#184C8C" stroke="#8EEAFF" stroke-width="2.5"/>
+                            <text class="map-node-label" x="275" y="114">02 · Supergigante Azul</text>
+                            <text class="map-node-sub" x="275" y="130">&gt; 20 M☉</text>
+                        </g>
+
+                        <!-- NODO 3: Supergigante Roja -->
+                        <g class="map-node" data-stage="red" tabindex="0" role="button" aria-label="Nodo 3: Supergigante Roja">
+                            <circle class="map-node-halo" cx="465" cy="165" r="32" fill="#FF6B5B"/>
+                            <circle class="map-node-core" cx="465" cy="165" r="17" fill="#9E231B" stroke="#FF6B5B" stroke-width="2.5"/>
+                            <text class="map-node-label" x="465" y="214">03 · Supergigante Roja</text>
+                            <text class="map-node-sub" x="465" y="231">Núcleo de Hierro</text>
+                        </g>
+
+                        <!-- NODO 4: Supernova Tipo II -->
+                        <g class="map-node" data-stage="supernova" tabindex="0" role="button" aria-label="Nodo 4: Supernova Tipo II">
+                            <circle class="map-node-halo" cx="650" cy="165" r="34" fill="#F9CB6F"/>
+                            <circle class="map-node-core" cx="650" cy="165" r="16" fill="#F9CB6F" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text class="map-node-label" x="650" y="116">04 · Supernova Tipo II</text>
+                            <text class="map-node-sub" x="650" y="132">Bifurcación</text>
+                        </g>
+
+                        <!-- NODO 5A: Estrella de Neutrones -->
+                        <g class="map-node" data-stage="neutron" tabindex="0" role="button" aria-label="Nodo 5A: Estrella de Neutrones">
+                            <circle class="map-node-halo" cx="895" cy="75" r="28" fill="#C5A8FF"/>
+                            <circle class="map-node-core" cx="895" cy="75" r="13" fill="#4C2E85" stroke="#C5A8FF" stroke-width="2.5"/>
+                            <text class="map-node-label" x="895" y="34">5A · Estrella de Neutrones</text>
+                            <text class="map-node-sub" x="895" y="50">Degeneración Cuántica</text>
+                        </g>
+
+                        <!-- NODO 5B: Agujero Negro Estelar -->
+                        <g class="map-node" data-stage="blackhole" tabindex="0" role="button" aria-label="Nodo 5B: Agujero Negro Estelar">
+                            <circle class="map-node-halo" cx="895" cy="255" r="32" fill="#F9CB6F"/>
+                            <circle class="map-node-core" cx="895" cy="255" r="15" fill="#000000" stroke="#F9CB6F" stroke-width="3"/>
+                            <text class="map-node-label" x="895" y="297">5B · Agujero Negro</text>
+                            <text class="map-node-sub" x="895" y="313">Colapso Total (TOV)</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Controles del mapa -->
+                <div class="map-controls">
+                    <span class="kicker" id="stage-kicker" style="margin:0;">ESTACIÓN 01 / 06 · EL DESPERTAR</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                        <button type="button" class="step-btn" id="btn-prev-stage">← Etapa anterior</button>
+                        <button type="button" class="step-btn" id="btn-play-tour">▶ Reproducir recorrido</button>
+                        <button type="button" class="step-btn" id="btn-next-stage">Siguiente etapa →</button>
+                    </div>
+                </div>
+
+                <!-- Panel editorial profundo del nodo seleccionado -->
+                <div class="editorial-veil stage-detail-grid" id="stage-panel">
+                    <div>
+                        <h3 class="sub-title" id="stage-title">Nebulosa Molecular (El Despertar)</h3>
+                        <p id="stage-summary" style="margin-top: 0.9rem; font-size: 1.02rem;">
+                            Todo comienza en gigantescas nubes frías de hidrógeno y helio. Una perturbación gravitacional desencadena el colapso de regiones densas hasta elevar su núcleo a millones de Kelvin y encender la fusión nuclear.
+                        </p>
+
+                        <div class="stage-facts-grid">
+                            <div class="fact-block">
+                                <h4>Física y fusión nuclear</h4>
+                                <p id="stage-physics">La energía potencial gravitacional se convierte en calor. Al superar los ~10 millones de K, los núcleos de hidrógeno vencen la repulsión electrostática mediante efecto túnel cuántico.</p>
+                            </div>
+                            <div class="fact-block">
+                                <h4>Partículas y presión</h4>
+                                <p id="stage-particles">Interacción gravitatoria frente a la interacción nuclear fuerte y débil (cadenas protón-protón y ciclo CNO), liberando fotones gamma y neutrinos.</p>
+                            </div>
+                            <div class="fact-block">
+                                <h4>Temperatura y duración</h4>
+                                <p id="stage-scale">Nube inicial: ~10–20 K · Ignición nuclear: &gt; 1.5 × 10⁷ K · Colapso protoestelar: cientos de miles de años.</p>
+                            </div>
+                            <div class="fact-block">
+                                <h4>Analogía didáctica</h4>
+                                <p id="stage-analogy">Como una avalancha cósmica: a medida que la materia se compacta en el centro, la presión calienta el núcleo hasta encender un horno termonuclear autosostenido.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <figure class="nasa-figure">
+                            <div class="nasa-media-frame circular-mask" data-nasa-slot="STScI-01JKRE49KTYCT51BWW1H4M1BH4"></div>
+                            <figcaption class="nasa-figcaption">
+                                <strong>STScI · Región de formación estelar</strong>
+                                <span>NASA / ESA / STScI</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSECCIÓN: EL ZOOLÓGICO CÓSMICO (4 TIPOS) -->
+            <div class="zoo-section">
+                <span class="kicker">El Zoológico Cósmico · Cuatro Familias</span>
+                <h3 class="sub-title">Tipos de agujeros negros en el universo</h3>
+                <p class="lead-copy" style="margin-top: 0.7rem;">
+                    Aunque obedecen las mismas ecuaciones de Einstein, los agujeros negros abarcan más de diez órdenes de magnitud en masa. Selecciona cada órbita para explorar su origen:
+                </p>
+
+                <div class="zoo-orbits">
+                    <button class="zoo-circle-btn" data-zoo="primordial" type="button">
+                        <span class="zoo-ring ring-primordial"></span>
+                        <span class="zoo-caption">
+                            <h4>Primordiales</h4>
+                            <span>Tras el Big Bang</span>
+                        </span>
+                    </button>
+
+                    <button class="zoo-circle-btn active" data-zoo="stellar" type="button">
+                        <span class="zoo-ring ring-stellar"></span>
+                        <span class="zoo-caption">
+                            <h4>Estelares</h4>
+                            <span>3 – 100 M☉</span>
+                        </span>
+                    </button>
+
+                    <button class="zoo-circle-btn" data-zoo="intermediate" type="button">
+                        <span class="zoo-ring ring-intermediate"></span>
+                        <span class="zoo-caption">
+                            <h4>Masa Intermedia</h4>
+                            <span>10² – 10⁵ M☉</span>
+                        </span>
+                    </button>
+
+                    <button class="zoo-circle-btn" data-zoo="supermassive" type="button">
+                        <span class="zoo-ring ring-supermassive"></span>
+                        <span class="zoo-caption">
+                            <h4>Supermasivos</h4>
+                            <span>10⁶ – 10¹⁰ M☉</span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="editorial-veil stage-detail-grid" style="margin-top: 1.5rem;">
+                    <div>
+                        <span class="kicker" id="zoo-kicker" style="margin-bottom:0.6rem;">MASA: 3 – 100 MASAS SOLARES</span>
+                        <h4 class="sub-title" id="zoo-title" style="font-size: 2rem;">Agujeros Negros Estelares</h4>
+                        <p id="zoo-desc" style="margin-top: 0.9rem; font-size: 1rem;">
+                            Son el resultado directo del colapso de estrellas masivas tras una supernova, así como de fusiones posteriores entre remanentes compactos. Su horizonte de sucesos mide apenas decenas de kilómetros, pero concentran varias veces la masa de nuestro Sol.
+                        </p>
+                    </div>
+                    <figure class="nasa-figure">
+                        <div class="nasa-media-frame" data-nasa-slot="PIA16695"></div>
+                        <figcaption class="nasa-figcaption">
+                            <strong>PIA16695 · Entorno energético y chorros</strong>
+                            <span>NASA / JPL-Caltech</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECCIÓN 03: HORIZONTE DE SUCESOS Y RELATIVIDAD GENERAL
+             =================================================================== -->
+        <section id="horizonte" data-scene="horizonte">
+            <div>
+                <span class="kicker">03 / Relatividad General</span>
+                <h2 class="section-title">Horizonte de Sucesos y <em>Curvatura</em></h2>
+                <p class="lead-copy">
+                    En la Relatividad General, la masa y la energía curvan el espaciotiempo y la materia sigue trayectorias naturales (<em>geodésicas</em>) en caída libre. Por eso los agujeros negros <strong class="gold-highlight">NO son aspiradoras que "chupan" el cosmos</strong>: lejos del horizonte, su gravedad es idéntica a la de cualquier estrella con la misma masa.
+                </p>
+            </div>
+
+            <!-- ANATOMÍA INTERACTIVA DE UN AGUJERO NEGRO -->
+            <div class="editorial-veil anatomy-grid">
+                <div>
+                    <svg class="anatomy-svg has-selection" viewBox="0 0 420 420" role="img" aria-label="Diagrama radial interactivo de la anatomía de un agujero negro">
+                        <!-- Chorros relativistas -->
+                        <g class="anatomy-part" data-part="jets" tabindex="0" role="button" aria-label="Chorros Relativistas">
+                            <polygon class="anatomy-active-halo" points="198,144 222,144 244,24 176,24" fill="rgba(142,234,255,0.16)"/>
+                            <polygon class="anatomy-active-halo" points="198,276 222,276 244,396 176,396" fill="rgba(142,234,255,0.16)"/>
+                            <polygon class="anatomy-stroke-boost" points="203,144 217,144 232,26 188,26" fill="rgba(142,234,255,0.26)" stroke="#8EEAFF" stroke-width="1.8"/>
+                            <polygon class="anatomy-stroke-boost" points="203,276 217,276 232,394 188,394" fill="rgba(142,234,255,0.26)" stroke="#8EEAFF" stroke-width="1.8"/>
+                            <line x1="210" y1="144" x2="210" y2="26" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7"/>
+                            <line x1="210" y1="276" x2="210" y2="394" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7"/>
+                            <text class="map-node-label anatomy-label" x="210" y="16" style="fill:#8EEAFF; font-size:9.5px;">CHORROS RELATIVISTAS</text>
+                        </g>
+
+                        <!-- Disco de acreción y límite ISCO -->
+                        <g class="anatomy-part active" data-part="accretion" tabindex="0" role="button" aria-label="Disco de Acreción">
+                            <ellipse class="anatomy-active-halo" cx="210" cy="210" rx="196" ry="62" fill="rgba(249,203,111,0.14)" stroke="rgba(249,203,111,0.45)" stroke-width="1.5" transform="rotate(-12 210 210)"/>
+                            <ellipse class="anatomy-stroke-boost" cx="210" cy="210" rx="188" ry="54" fill="rgba(249,203,111,0.12)" stroke="#F9CB6F" stroke-width="2.8" transform="rotate(-12 210 210)"/>
+                            <ellipse cx="210" cy="210" rx="134" ry="37" fill="none" stroke="#F9CB6F" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.85" transform="rotate(-12 210 210)"/>
+                            <text class="map-node-label anatomy-label" x="210" y="378" style="fill:#F9CB6F; font-size:9.5px;">DISCO DE ACRECIÓN (ISCO = 3 rₛ)</text>
+                        </g>
+
+                        <!-- Esfera de fotones (1.5 rs) -->
+                        <g class="anatomy-part" data-part="photon" tabindex="0" role="button" aria-label="Esfera de Fotones">
+                            <circle class="anatomy-active-halo" cx="210" cy="210" r="108" fill="none" stroke="rgba(142,234,255,0.45)" stroke-width="6"/>
+                            <circle class="anatomy-stroke-boost" cx="210" cy="210" r="104" fill="none" stroke="#8EEAFF" stroke-width="2.4" stroke-dasharray="6 5"/>
+                            <text class="map-node-label anatomy-label" x="210" y="96" style="fill:#8EEAFF; font-size:9.5px;">ESFERA DE FOTONES (1.5 rₛ)</text>
+                        </g>
+
+                        <!-- Sombra base del agujero negro para mantener profundidad visual -->
+                        <circle cx="210" cy="210" r="64" fill="#030408" pointer-events="none"/>
+
+                        <!-- Horizonte de sucesos (1.0 rs) -->
+                        <g class="anatomy-part" data-part="horizon" tabindex="0" role="button" aria-label="Horizonte de Sucesos">
+                            <circle class="anatomy-active-halo" cx="210" cy="210" r="73" fill="none" stroke="rgba(249,203,111,0.55)" stroke-width="5"/>
+                            <circle class="anatomy-stroke-boost" cx="210" cy="210" r="66" fill="#000000" stroke="#F9CB6F" stroke-width="3"/>
+                            <text class="map-node-label anatomy-label" x="210" y="254" style="fill:#F9CB6F; font-size:9.5px;">HORIZONTE (rₛ)</text>
+                        </g>
+
+                        <!-- Singularidad central -->
+                        <g class="anatomy-part" data-part="singularity" tabindex="0" role="button" aria-label="Singularidad Central">
+                            <circle class="anatomy-active-halo" cx="210" cy="210" r="24" fill="rgba(255,107,91,0.25)" stroke="#FF6B5B" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <circle class="anatomy-stroke-boost" cx="210" cy="210" r="9" fill="#FFFFFF" stroke="#FF6B5B" stroke-width="2.8"/>
+                            <text class="map-node-label anatomy-label" x="210" y="182" style="fill:#FF6B5B; font-size:9.5px;">SINGULARIDAD</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div>
+                    <div class="anatomy-tabs" role="tablist">
+                        <button class="pill-tab active" data-part="accretion" type="button">Disco de Acreción</button>
+                        <button class="pill-tab" data-part="photon" type="button">Esfera de Fotones</button>
+                        <button class="pill-tab" data-part="horizon" type="button">Horizonte de Sucesos</button>
+                        <button class="pill-tab" data-part="singularity" type="button">Singularidad</button>
+                        <button class="pill-tab" data-part="jets" type="button">Chorros Relativistas</button>
+                    </div>
+
+                    <h3 class="sub-title" id="anat-title" style="font-size: 2.1rem;">Disco de Acreción y Límite ISCO (3 rₛ)</h3>
+                    <p id="anat-desc" style="margin-top: 0.9rem; font-size: 1rem;">
+                        La materia capturada orbita en un disco plano a velocidades cercanas a la luz hasta alcanzar la <strong>órbita circular estable más interna (ISCO, a 3 rₛ)</strong>. Más adentro de ese límite, ninguna órbita circular es estable y el gas se precipita en espiral hacia el horizonte emitiendo intensos rayos X.
+                    </p>
+                    <p id="anat-extra" style="margin-top: 0.9rem; font-size: 0.93rem; color: var(--cyan);">
+                        Interacción relativista: El lente gravitacional curva la luz de la parte trasera del disco, haciéndola visible por encima y debajo de la sombra.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CALCULADOR INTERACTIVO DE RADIO DE SCHWARZSCHILD (BOTONES + DESLIZADOR CONTINUO) -->
+            <div class="rs-tool editorial-veil">
+                <span class="kicker">Calculador Interactivo · r<sub>s</sub> = 2GM / c²</span>
+                <h3 class="sub-title" style="font-size: 2.1rem;">¿Qué tamaño tendría si fuera un agujero negro?</h3>
+                <p style="margin-top: 0.6rem; max-width: 64ch;">
+                    Usa los botones rápidos o desliza la escala logarítmica de masa para calcular el Radio de Schwarzschild de cualquier objeto cósmico:
+                </p>
+
+                <div class="anatomy-tabs" style="margin-top: 1.3rem;">
+                    <button class="pill-tab active" data-rs="earth" type="button">La Tierra</button>
+                    <button class="pill-tab" data-rs="sun" type="button">El Sol (1 M☉)</button>
+                    <button class="pill-tab" data-rs="sgra" type="button">Sagitario A*</button>
+                    <button class="pill-tab" data-rs="m87" type="button">M87*</button>
+                </div>
+
+                <div style="margin: 1.2rem 0 0.6rem;">
+                    <div class="slider-header">
+                        <span>Masa continua (escala logarítmica)</span>
+                        <span class="slider-distance-val" id="rs-slider-label" style="font-size:1.1rem;">10²⁴.⁸ kg</span>
+                    </div>
+                    <input type="range" id="rs-mass-slider" class="cosmic-slider" min="24.78" max="40.11" step="0.01" value="24.78" aria-label="Escala logarítmica de masa en kilogramos">
+                </div>
+
+                <div class="rs-result-bar">
+                    <div class="rs-stat">
+                        <span>Masa seleccionada</span>
+                        <strong id="rs-mass">5.97 × 10²⁴ kg</strong>
+                    </div>
+                    <div class="rs-stat">
+                        <span>Radio de Schwarzschild (rₛ)</span>
+                        <strong id="rs-radius" style="color: var(--gold);">8.87 mm</strong>
+                    </div>
+                    <div class="rs-stat">
+                        <span>Comparación cotidiana</span>
+                        <strong id="rs-analogy" style="font-size: 1.2rem;">El tamaño de una canica pequeña</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SECCIÓN 04: LABORATORIO DE DILATACIÓN TEMPORAL
+             =================================================================== -->
+        <section id="tiempo" data-scene="tiempo">
+            <div>
+                <span class="kicker">04 / Gravedad y Tiempo</span>
+                <h2 class="section-title">Dilatación Temporal <em>Gravitacional</em></h2>
+                <p class="lead-copy">
+                    Imagina dos observadores: uno permanece a salvo en una nave lejana (<span class="math-chip">Δt</span>) y el otro desciende hacia el horizonte de sucesos (<span class="math-chip">Δt₀</span>). Cuanto más profunda es la curvatura del espaciotiempo, más lento transcurre el reloj del explorador según <span class="math-chip">Δt₀ = Δt · √(1 − r<sub>s</sub> / r)</span>.
+                </p>
+            </div>
+
+            <div class="editorial-veil dilation-grid">
+                <!-- Relojes orbitales animados en tiempo real -->
+                <div>
+                    <div class="clocks-stage">
+                        <div class="orbital-clock">
+                            <div class="clock-dial">
+                                <div class="clock-hand" id="hand-far"></div>
+                                <div class="clock-center"></div>
+                            </div>
+                            <div class="clock-label">Nave Lejana (Δt)</div>
+                            <div class="clock-value" id="val-far">1.00 s</div>
+                        </div>
+
+                        <div class="orbital-clock">
+                            <div class="clock-dial near-horizon" id="dial-near">
+                                <div class="clock-hand" id="hand-near"></div>
+                                <div class="clock-center"></div>
+                            </div>
+                            <div class="clock-label">Explorador (Δt₀)</div>
+                            <div class="clock-value" id="val-near">0.91 s</div>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.92rem; margin-top: 1.2rem; text-align: center;">
+                        Para la nave lejana, la luz emitida por el explorador pierde energía al escalar el pozo gravitacional (<strong>corrimiento al rojo gravitacional</strong>), haciendo que parezca congelarse y desvanecerse justo al llegar al horizonte.
+                    </p>
+                </div>
+
+                <!-- Controles, presets y barra espectral -->
+                <div>
+                    <div class="anatomy-tabs" style="margin-bottom: 1.2rem;">
+                        <button class="pill-tab" data-preset="10.00" type="button">Órbita Segura (10 rₛ)</button>
+                        <button class="pill-tab" data-preset="1.50" type="button">Esfera de Fotones (1.5 rₛ)</button>
+                        <button class="pill-tab" data-preset="1.005" type="button">Borde Extremo (1.005 rₛ)</button>
+                    </div>
+
+                    <div class="slider-header">
+                        <span>Distancia radial del explorador (r / rₛ)</span>
+                        <span class="slider-distance-val" id="slider-dist-display">6.000 r<sub>s</sub></span>
+                    </div>
+                    <input type="range" id="horizon-slider" class="cosmic-slider" min="1.005" max="15.00" step="0.005" value="6.00" aria-label="Distancia radial en radios de Schwarzschild">
+
+                    <div class="spectrum-wrap">
+                        <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted);">
+                            <span>Luz azul (sin desvío)</span>
+                            <span>Ámbar</span>
+                            <span>Rojo / Infrarrojo</span>
+                        </div>
+                        <div class="spectrum-bar">
+                            <div class="spectrum-marker" id="spectrum-marker"></div>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-row">
+                        <div class="telemetry-item">
+                            <span>Factor Δt / Δt₀</span>
+                            <strong id="tel-factor">1.10×</strong>
+                        </div>
+                        <div class="telemetry-item">
+                            <span>Redshift (z)</span>
+                            <strong id="tel-redshift">0.10</strong>
+                        </div>
+                        <div class="telemetry-item">
+                            <span>1 hora tuya =</span>
+                            <strong id="tel-human" style="color: var(--gold);">1.10 horas</strong>
+                        </div>
+                    </div>
+
+                    <p class="analogy-live" id="analogy-live">
+                        "A 6 radios de Schwarzschild la gravedad ya es intensa, pero tu reloj apenas atrasa unos minutos por hora respecto a la nave lejana."
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =======================================================================
+         PIE DE PÁGINA EDITORIAL Y CRÉDITOS
+         ======================================================================= -->
+    <footer class="editorial-footer">
+        <div>
+            <span class="kicker" style="margin-bottom:0.8rem;">Proyecto de Divulgación Científica</span>
+            <h2 class="sub-title" style="font-size: 2.2rem;">Partículas y Cosmología · UNAL</h2>
+            <p style="max-width: 48ch; margin-top: 0.7rem; font-size: 0.94rem;">
+                Trabajo de divulgación desarrollado en la <strong>Universidad Nacional de Colombia (UNAL)</strong>. Un recorrido riguroso y visual por la historia, formación, horizonte de sucesos y dilatación temporal de los agujeros negros.
+            </p>
+        </div>
+
+        <div>
+            <span class="kicker" style="margin-bottom:0.8rem;">Bibliografía y Créditos Visuales</span>
+            <ul class="footer-refs">
+                <li>National Geographic. <em>Los agujeros negros</em> (Colección de divulgación astronómica).</li>
+                <li>Asignatura <em>Partículas y Cosmología</em> · Universidad Nacional de Colombia (UNAL).</li>
+                <li>Event Horizon Telescope Collaboration (2019–2022). Resultados de M87* y Sagitario A*.</li>
+                <li>Imágenes y simulaciones: NASA / Goddard Space Flight Center / STScI / JPL-Caltech / EHT.</li>
+            </ul>
+        </div>
+
+        <div class="footer-bottom">
+            <span>Universidad Nacional de Colombia · Bogotá</span>
+            <span>Ecos de la Singularidad · Agujeros Negros</span>
+        </div>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           1. MOTOR VISUAL VIVO EN TIEMPO REAL (CANVAS 2D)
+           ===================================================================== */
+        const bgCanvas = document.getElementById('cosmos-bg');
+        const bgCtx = bgCanvas.getContext('2d');
+
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+        let mouseX = 0.5, mouseY = 0.5;
+        let smoothX = 0.5, smoothY = 0.5;
+
+        let activeScene = 'hero';
+        let activeStage = 'nebula';
+        let horizonRsFactor = 6.0;
+        let supernovaPulse = 0;
+
+        const stars = [];
+        const dust = [];
+
+        function resizeBg() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            bgCanvas.width = W * dpr;
+            bgCanvas.height = H * dpr;
+            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            stars.length = 0;
+            const starCount = Math.min(200, Math.floor((W * H) / 6200));
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    r: Math.random() * 1.35 + 0.25,
+                    a: Math.random() * 0.55 + 0.12,
+                    twinkle: Math.random() * 0.0035 + 0.001,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            dust.length = 0;
+            for (let i = 0; i < 85; i++) {
+                dust.push({
+                    angle: Math.random() * Math.PI * 2,
+                    radius: 1.15 + Math.random() * 1.85,
+                    speed: 0.002 + Math.random() * 0.0055,
+                    size: Math.random() * 1.6 + 0.5
+                });
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX / W;
+            mouseY = e.clientY / H;
+        });
+
+        function drawStars(t, cx, cy, lensStrength) {
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                let sx = s.x + (smoothX - 0.5) * -22;
+                let sy = s.y + (smoothY - 0.5) * -18;
+
+                if (lensStrength > 0) {
+                    const dx = sx - cx;
+                    const dy = sy - cy;
+                    const d = Math.hypot(dx, dy);
+                    if (d > 42 && d < 340) {
+                        const push = (lensStrength * 1200) / d;
+                        sx += (dx / d) * push;
+                        sy += (dy / d) * push;
+                    }
+                }
+
+                const alpha = s.a * (0.55 + 0.45 * Math.sin(t * s.twinkle + s.phase));
+                bgCtx.fillStyle = `rgba(248, 245, 238, ${alpha})`;
+                bgCtx.beginPath();
+                bgCtx.arc(sx, sy, s.r, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+        }
+
+        function drawBlackHole(t, cx, cy, r) {
+            const halo = bgCtx.createRadialGradient(cx - r * 0.2, cy, r * 0.88, cx, cy, r * 3.2);
+            halo.addColorStop(0, 'rgba(249, 203, 111, 0.48)');
+            halo.addColorStop(0.3, 'rgba(229, 157, 44, 0.18)');
+            halo.addColorStop(1, 'rgba(3, 4, 8, 0)');
+            bgCtx.fillStyle = halo;
+            bgCtx.beginPath();
+            bgCtx.arc(cx, cy, r * 3.2, 0, Math.PI * 2);
+            bgCtx.fill();
+
+            bgCtx.save();
+            bgCtx.translate(cx, cy);
+            bgCtx.rotate(-0.16 + (smoothX - 0.5) * 0.08);
+            for (let i = 0; i < 3; i++) {
+                bgCtx.beginPath();
+                bgCtx.ellipse(0, 0, r * (2.5 - i * 0.35), r * (0.4 - i * 0.06), 0, Math.PI, Math.PI * 2);
+                bgCtx.strokeStyle = i === 2 ? 'rgba(255, 236, 179, 0.65)' : 'rgba(249, 203, 111, 0.28)';
+                bgCtx.lineWidth = 6 - i * 1.6;
+                bgCtx.stroke();
+            }
+            bgCtx.restore();
+
+            bgCtx.beginPath();
+            bgCtx.arc(cx, cy, r, 0, Math.PI * 2);
+            bgCtx.fillStyle = '#000000';
+            bgCtx.fill();
+
+            bgCtx.beginPath();
+            bgCtx.arc(cx, cy, r * 1.03, 0, Math.PI * 2);
+            bgCtx.strokeStyle = 'rgba(255, 224, 150, 0.78)';
+            bgCtx.lineWidth = 1.6;
+            bgCtx.stroke();
+
+            bgCtx.save();
+            bgCtx.translate(cx, cy);
+            bgCtx.rotate(-0.16 + (smoothX - 0.5) * 0.08);
+            for (let i = 0; i < 3; i++) {
+                const grad = bgCtx.createLinearGradient(-r * 2.5, 0, r * 2.5, 0);
+                grad.addColorStop(0, 'rgba(255, 240, 195, 0.88)');
+                grad.addColorStop(0.5, 'rgba(249, 203, 111, 0.55)');
+                grad.addColorStop(1, 'rgba(180, 60, 20, 0.24)');
+                bgCtx.beginPath();
+                bgCtx.ellipse(0, 0, r * (2.55 - i * 0.35), r * (0.42 - i * 0.06), 0, 0, Math.PI);
+                bgCtx.strokeStyle = grad;
+                bgCtx.lineWidth = 8 - i * 2;
+                bgCtx.stroke();
+            }
+
+            for (let i = 0; i < dust.length; i++) {
+                const p = dust[i];
+                p.angle += p.speed;
+                const px = Math.cos(p.angle) * r * p.radius;
+                const py = Math.sin(p.angle) * r * p.radius * 0.22;
+                if (Math.sin(p.angle) > 0 || Math.abs(px) > r) {
+                    bgCtx.fillStyle = px < 0 ? 'rgba(255, 232, 170, 0.72)' : 'rgba(249, 203, 111, 0.34)';
+                    bgCtx.beginPath();
+                    bgCtx.arc(px, py, p.size, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+            }
+            bgCtx.restore();
+        }
+
+        function drawEvolutionStage(t, cx, cy) {
+            const baseR = Math.min(W, H) * 0.14;
+            if (activeStage === 'nebula') {
+                const g = bgCtx.createRadialGradient(cx, cy, baseR * 0.1, cx, cy, baseR * 2.8);
+                g.addColorStop(0, 'rgba(142, 234, 255, 0.42)');
+                g.addColorStop(0.45, 'rgba(197, 168, 255, 0.18)');
+                g.addColorStop(1, 'rgba(3, 4, 8, 0)');
+                bgCtx.fillStyle = g;
+                bgCtx.beginPath();
+                bgCtx.arc(cx, cy, baseR * 2.8, 0, Math.PI * 2);
+                bgCtx.fill();
+            } else if (activeStage === 'blue') {
+                const g = bgCtx.createRadialGradient(cx, cy, baseR * 0.2, cx, cy, baseR * 2.3);
+                g.addColorStop(0, '#E0F4FF');
+                g.addColorStop(0.35, '#58B8FF');
+                g.addColorStop(1, 'rgba(3, 4, 8, 0)');
+                bgCtx.fillStyle = g;
+                bgCtx.beginPath();
+                bgCtx.arc(cx, cy, baseR * 2.3, 0, Math.PI * 2);
+                bgCtx.fill();
+            } else if (activeStage === 'red') {
+                const pulse = 1 + 0.05 * Math.sin(t * 0.002);
+                const r = baseR * 1.55 * pulse;
+                const g = bgCtx.createRadialGradient(cx, cy, r * 0.15, cx, cy, r * 1.7);
+                g.addColorStop(0, '#F9CB6F');
+                g.addColorStop(0.42, '#FF6B5B');
+                g.addColorStop(1, 'rgba(3, 4, 8, 0)');
+                bgCtx.fillStyle = g;
+                bgCtx.beginPath();
+                bgCtx.arc(cx, cy, r * 1.7, 0, Math.PI * 2);
+                bgCtx.fill();
+            } else if (activeStage === 'supernova') {
+                supernovaPulse = (supernovaPulse + 0.007) % 1;
+                const waveR = baseR * (0.4 + supernovaPulse * 3.0);
+                const alpha = 1 - supernovaPulse;
+                const core = bgCtx.createRadialGradient(cx, cy, 4, cx, cy, baseR * 1.5);
+                core.addColorStop(0, '#FFFFFF');
+                core.addColorStop(0.35, 'rgba(249, 203, 111, 0.72)');
+                core.addColorStop(1, 'rgba(3, 4, 8, 0)');
+                bgCtx.fillStyle = core;
+                bgCtx.beginPath();
+                bgCtx.arc(cx, cy, baseR * 1.5, 0, Math.PI * 2);
+                bgCtx.fill();
+
+                bgCtx.beginPath();
+                bgCtx.arc(cx, cy, waveR, 0, Math.PI * 2);
+                bgCtx.strokeStyle = `rgba(249, 203, 111, ${alpha * 0.7})`;
+                bgCtx.lineWidth = 2.5;
+                bgCtx.stroke();
+            } else if (activeStage === 'neutron') {
+                const angle = t * 0.0055;
+                bgCtx.save();
+                bgCtx.translate(cx, cy);
+                bgCtx.rotate(angle);
+                const beam = bgCtx.createLinearGradient(0, -baseR * 2.4, 0, baseR * 2.4);
+                beam.addColorStop(0, 'rgba(197, 168, 255, 0)');
+                beam.addColorStop(0.5, 'rgba(197, 168, 255, 0.75)');
+                beam.addColorStop(1, 'rgba(197, 168, 255, 0)');
+                bgCtx.fillStyle = beam;
+                bgCtx.beginPath();
+                bgCtx.moveTo(-4, 0);
+                bgCtx.lineTo(-24, -baseR * 2.4);
+                bgCtx.lineTo(24, -baseR * 2.4);
+                bgCtx.lineTo(4, 0);
+                bgCtx.lineTo(24, baseR * 2.4);
+                bgCtx.lineTo(-24, baseR * 2.4);
+                bgCtx.closePath();
+                bgCtx.fill();
+                bgCtx.restore();
+
+                const ng = bgCtx.createRadialGradient(cx, cy, 2, cx, cy, baseR * 0.8);
+                ng.addColorStop(0, '#FFFFFF');
+                ng.addColorStop(0.4, '#C5A8FF');
+                ng.addColorStop(1, 'rgba(3, 4, 8, 0)');
+                bgCtx.fillStyle = ng;
+                bgCtx.beginPath();
+                bgCtx.arc(cx, cy, baseR * 0.8, 0, Math.PI * 2);
+                bgCtx.fill();
+            } else {
+                drawBlackHole(t, cx, cy, baseR * 0.9);
+            }
+        }
+
+        function drawSpacetimeMesh(cx, cy) {
+            const rs = Math.min(W, H) * 0.11;
+            const depthBoost = Math.min(2.2, 4.8 / Math.max(1.005, horizonRsFactor));
+            bgCtx.strokeStyle = 'rgba(249, 203, 111, 0.14)';
+            bgCtx.lineWidth = 1;
+
+            const cols = 18, rows = 11;
+            for (let j = 0; j <= rows; j++) {
+                bgCtx.beginPath();
+                for (let i = 0; i <= cols; i++) {
+                    const nx = (i / cols - 0.5) * W * 0.95;
+                    const ny = (j / rows - 0.5) * H * 0.72;
+                    const dist = Math.hypot(nx, ny * 1.6);
+                    const dip = Math.min(H * 0.34, (rs * rs * 2.1 * depthBoost) / (dist + rs * 0.45));
+                    const px = cx + nx;
+                    const py = cy + ny + dip;
+                    if (i === 0) bgCtx.moveTo(px, py);
+                    else bgCtx.lineTo(px, py);
+                }
+                bgCtx.stroke();
+            }
+        }
+
+        function drawHistoryOrbits(t, cx, cy) {
+            bgCtx.strokeStyle = 'rgba(249, 203, 111, 0.14)';
+            bgCtx.lineWidth = 1;
+            for (let i = 1; i <= 4; i++) {
+                const rad = Math.min(W, H) * (0.15 * i);
+                bgCtx.beginPath();
+                bgCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+                bgCtx.stroke();
+                const ang = t * 0.00028 * (i % 2 === 0 ? 1 : -1) + i;
+                bgCtx.fillStyle = 'rgba(249, 203, 111, 0.65)';
+                bgCtx.beginPath();
+                bgCtx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 2.6, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+        }
+
+        function animateCosmos(t) {
+            smoothX += (mouseX - smoothX) * 0.04;
+            smoothY += (mouseY - smoothY) * 0.04;
+            bgCtx.clearRect(0, 0, W, H);
+
+            const offsetX = W > 980 ? W * 0.72 : W * 0.5;
+            const cx = offsetX + (smoothX - 0.5) * 34;
+            const cy = H * 0.5 + (smoothY - 0.5) * 24;
+
+            drawStars(t, cx, cy, activeScene === 'hero' ? 0.9 : 0.3);
+
+            if (activeScene === 'hero') {
+                drawBlackHole(t, cx, cy, Math.min(W, H) * 0.14);
+            } else if (activeScene === 'historia') {
+                drawHistoryOrbits(t, W * 0.5, H * 0.5);
+            } else if (activeScene === 'formacion') {
+                drawEvolutionStage(t, cx, cy);
+            } else {
+                drawSpacetimeMesh(W * 0.5, H * 0.48);
+            }
+
+            requestAnimationFrame(animateCosmos);
+        }
+
+        /* =====================================================================
+           2. OBSERVADORES DE SCROLL, PROGRESO Y FECHA ACTIVA EN HISTORIA
+           ===================================================================== */
+        const sectionNames = {
+            hero: '00 · PORTADA',
+            historia: '01 · HISTORIA',
+            formacion: '02 · FORMACIÓN',
+            horizonte: '03 · HORIZONTE',
+            tiempo: '04 · DILATACIÓN'
+        };
+
+        const sceneObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const scene = entry.target.dataset.scene;
+                    if (!scene) return;
+                    activeScene = scene;
+                    document.querySelectorAll('.hud-links a').forEach(a => a.classList.toggle('active', a.dataset.nav === scene));
+                    document.querySelectorAll('.orbital-dot').forEach(d => d.classList.toggle('active', d.dataset.dot === scene));
+                    const labelEl = document.getElementById('orbital-section-name');
+                    if (labelEl) labelEl.textContent = sectionNames[scene] || '';
+                }
+            });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll('section[data-scene]').forEach(sec => sceneObserver.observe(sec));
+
+        // Resaltar fecha activa en la barra superior de Historia
+        const hitoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    document.querySelectorAll('.date-jump-pill').forEach(p => {
+                        p.classList.toggle('active', p.dataset.hito === id);
+                    });
+                }
+            });
+        }, { threshold: 0.45 });
+
+        document.querySelectorAll('.milestone[id]').forEach(m => hitoObserver.observe(m));
+
+        window.addEventListener('scroll', () => {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+            const fill = document.getElementById('orbital-fill');
+            const topBar = document.getElementById('top-read-bar');
+            if (fill) fill.style.height = `${pct}%`;
+            if (topBar) topBar.style.width = `${pct}%`;
+        });
+
+        /* =====================================================================
+           3. SECCIÓN 02: MAPA INTERACTIVO "RECORRIDO DE LA VIDA DE UNA ESTRELLA"
+           ===================================================================== */
+        const stageOrder = ['nebula', 'blue', 'red', 'supernova', 'neutron', 'blackhole'];
+        const stageCoords = {
+            nebula: { x: 85, y: 175 },
+            blue: { x: 275, y: 155 },
+            red: { x: 465, y: 165 },
+            supernova: { x: 650, y: 165 },
+            neutron: { x: 895, y: 75 },
+            blackhole: { x: 895, y: 255 }
+        };
+
+        const stageData = {
+            nebula: {
+                kicker: 'ESTACIÓN 01 / 06 · EL DESPERTAR',
+                title: 'Nebulosa Molecular (El Despertar)',
+                summary: 'Todo comienza en gigantescas nubes frías de hidrógeno y helio. Una perturbación gravitacional desencadena el colapso de regiones densas hasta elevar su núcleo a millones de Kelvin y encender la fusión nuclear.',
+                physics: 'La energía potencial gravitacional se convierte en calor. Al superar los ~10 millones de K, los núcleos de hidrógeno vencen la repulsión electrostática mediante efecto túnel cuántico.',
+                particles: 'Interacción gravitatoria frente a la interacción nuclear fuerte y débil (cadenas protón-protón y ciclo CNO), liberando fotones gamma y neutrinos.',
+                scale: 'Nube inicial: ~10–20 K · Ignición nuclear: > 1.5 × 10⁷ K · Colapso protoestelar: cientos de miles de años.',
+                analogy: 'Como una avalancha cósmica: a medida que la materia se compacta en el centro, la presión calienta el núcleo hasta encender un horno termonuclear autosostenido.'
+            },
+            blue: {
+                kicker: 'ESTACIÓN 02 / 06 · EQUILIBRIO HIDROSTÁTICO',
+                title: 'Supergigante Azul (> 20 Masas Solares)',
+                summary: 'Estrellas colosales, azules por su altísima temperatura superficial (> 30 000 K). Viven rápido y mueren jóvenes: consumen su hidrógeno central en apenas unos pocos millones de años.',
+                physics: 'Mantienen un equilibrio hidrostático exacto: la presión de radiación nuclear que empuja hacia afuera contrarresta el peso colosal de la gravedad hacia adentro.',
+                particles: 'Fusión acelerada mediante el ciclo CNO (Carbono-Nitrógeno-Oxígeno), generando vientos estelares intensos y radiación ultravioleta extrema.',
+                scale: 'Masa: > 20 M☉ · Temperatura superficial: 30 000 – 50 000 K · Duración: ~3 a 10 millones de años.',
+                analogy: 'Un motor de carreras quemando combustible a máxima potencia: brilla miles de veces más que el Sol, pero agota su tanque en un parpadeo cósmico.'
+            },
+            red: {
+                kicker: 'ESTACIÓN 03 / 06 · EL NÚCLEO DE CEBOLLA',
+                title: 'Supergigante Roja (Fusión en Capas)',
+                summary: 'Al agotarse el hidrógeno central, el núcleo se contrae y fusiona elementos cada vez más pesados en capas concéntricas (He → C → Ne → O → Si) hasta acumular un núcleo de Hierro (Fe).',
+                physics: 'El hierro es la sentencia de muerte estelar: posee la mayor energía de enlace por nucleón, por lo que fusionarlo absorbe energía en lugar de liberarla.',
+                particles: 'Al formarse hierro-56, cesa la producción de fotones que sostenían la estrella y la presión de radiación se desploma en cuestión de segundos.',
+                scale: 'Radio: hasta 1 000 veces el del Sol · Fusión de silicio en hierro: dura apenas ~1 día.',
+                analogy: 'Un edificio gigantesco cuyos cimientos se evaporan de golpe: en cuanto aparece el hierro en el centro, el sostén interno desaparece.'
+            },
+            supernova: {
+                kicker: 'ESTACIÓN 04 / 06 · BIFURCACIÓN EN MILISEGUNDOS',
+                title: 'Supernova Tipo II (Colapso del Núcleo)',
+                summary: 'Cuando el núcleo de hierro supera el Límite de Chandrasekhar (~1.4 M☉), la presión de degeneración cuántica de los electrones cede y el núcleo colapsa a una fracción de la velocidad de la luz.',
+                physics: 'El rebote del núcleo ultradenso y una oleada descomunal de neutrinos expulsan las capas exteriores, sembrando elementos pesados (oro, uranio, carbono) por toda la galaxia.',
+                particles: 'Captura electrónica (p⁺ + e⁻ → n + νₑ): ~99% de la energía gravitacional liberada escapa en forma de neutrinos.',
+                scale: 'Duración del colapso central: < 0.25 segundos · Brillo temporal: comparable al de una galaxia entera.',
+                analogy: 'Un martillo cósmico que rebota contra un yunque indestructible, lanzando chispas que formarán futuros planetas y seres vivos.'
+            },
+            neutron: {
+                kicker: 'RAMA A · NÚCLEO ENTRE 1.4 Y 2.2 M☉',
+                title: 'Estrella de Neutrones (Degeneración Cuántica)',
+                summary: 'Si la masa del núcleo remanente permanece bajo el límite crítico, la presión de degeneración de los neutrones logra frenar la gravedad, formando un objeto compacto de densidad nuclear.',
+                physics: 'El principio de exclusión de Pauli impide que dos neutrones ocupen el mismo estado cuántico, creando una barrera cuántica capaz de sostener la estrella.',
+                particles: 'Materia degenerada casi pura de neutrones, campos magnéticos trillones de veces más intensos que el terrestre y haces de radiación sincrotrón.',
+                scale: 'Diámetro: ~20 km (el tamaño de Bogotá) · Densidad: una cucharadita pesa miles de millones de toneladas.',
+                analogy: 'Comprimir toda la masa de casi dos Soles dentro de los límites de una ciudad, girando cientos de veces por segundo como un faro cósmico.'
+            },
+            blackhole: {
+                kicker: 'RAMA B · NÚCLEO > 2.5 – 3 M☉',
+                title: 'Agujero Negro Estelar (Colapso Total)',
+                summary: 'Cuando el núcleo remanente supera el Límite de Tolman-Oppenheimer-Volkoff (TOV), ninguna fuerza cuántica conocida puede resistir la gravedad. La materia colapsa más allá de su radio de Schwarzschild.',
+                physics: 'La curvatura del espaciotiempo se vuelve extrema y nace un horizonte de sucesos: una frontera causal de la cual ni siquiera la luz puede escapar.',
+                particles: 'Las ecuaciones clásicas predicen una singularidad central, señalando el límite donde necesitamos una futura teoría de gravedad cuántica.',
+                scale: 'Masa típica: 3 a ~100 M☉ · Radio del horizonte de sucesos: ~9 a 300 km.',
+                analogy: 'Una cicatriz pura en el tejido del espaciotiempo: la estrella desaparece de la vista, pero su enorme pozo gravitacional permanece intacto.'
+            }
+        };
+
+        let travelerAnim = null;
+        let currentTravelNode = 'nebula';
+        let tourPlaying = false;
+        let tourTimeout = null;
+        const trailHistory = [];
+        const MAX_TRAIL = 16;
+
+        // Grafo no dirigido de curvas SVG entre estaciones
+        const stellarGraph = {
+            nebula:    [{ to: 'blue',      edgeId: 'edge-nebula-blue',        forward: true  }],
+            blue:      [{ to: 'nebula',    edgeId: 'edge-nebula-blue',        forward: false },
+                        { to: 'red',       edgeId: 'edge-blue-red',           forward: true  }],
+            red:       [{ to: 'blue',      edgeId: 'edge-blue-red',           forward: false },
+                        { to: 'supernova', edgeId: 'edge-red-supernova',      forward: true  }],
+            supernova: [{ to: 'red',       edgeId: 'edge-red-supernova',      forward: false },
+                        { to: 'neutron',   edgeId: 'edge-supernova-neutron',  forward: true  },
+                        { to: 'blackhole', edgeId: 'edge-supernova-blackhole', forward: true }],
+            neutron:   [{ to: 'supernova', edgeId: 'edge-supernova-neutron',  forward: false }],
+            blackhole: [{ to: 'supernova', edgeId: 'edge-supernova-blackhole', forward: false }]
+        };
+
+        // Búsqueda en anchura (BFS) para hallar la secuencia exacta de curvas entre dos nodos
+        function findPathBFS(start, end) {
+            if (start === end) return [];
+            const queue = [[start, []]];
+            const visited = new Set([start]);
+
+            while (queue.length > 0) {
+                const [node, path] = queue.shift();
+                const neighbors = stellarGraph[node] || [];
+                for (let i = 0; i < neighbors.length; i++) {
+                    const edge = neighbors[i];
+                    if (visited.has(edge.to)) continue;
+                    const nextPath = [...path, edge];
+                    if (edge.to === end) return nextPath;
+                    visited.add(edge.to);
+                    queue.push([edge.to, nextPath]);
+                }
+            }
+            return [];
+        }
+
+        // Onda expansiva luminosa al cruzar o llegar a una estación
+        function spawnNodeRipple(stageKey) {
+            const coords = stageCoords[stageKey];
+            const group = document.getElementById('map-ripple-group');
+            if (!coords || !group) return;
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', coords.x);
+            circle.setAttribute('cy', coords.y);
+            circle.setAttribute('r', '12');
+            circle.setAttribute('class', 'map-ripple');
+            group.appendChild(circle);
+            setTimeout(() => circle.remove(), 780);
+        }
+
+        // Estela de cometa siguiendo fielmente la trayectoria curva
+        function updateTrail(x, y) {
+            trailHistory.unshift({ x, y });
+            if (trailHistory.length > MAX_TRAIL) trailHistory.pop();
+
+            const group = document.getElementById('map-trail-group');
+            if (!group) return;
+            group.innerHTML = '';
+
+            for (let i = 1; i < trailHistory.length; i++) {
+                const pt = trailHistory[i];
+                const t = 1 - i / trailHistory.length;
+                const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                c.setAttribute('cx', pt.x);
+                c.setAttribute('cy', pt.y);
+                c.setAttribute('r', (6.2 * t).toFixed(2));
+                c.setAttribute('fill', i < 5 ? '#FFFFFF' : '#F9CB6F');
+                c.setAttribute('opacity', (t * 0.65).toFixed(2));
+                group.appendChild(c);
+            }
+        }
+
+        function clearTrail() {
+            trailHistory.length = 0;
+            const group = document.getElementById('map-trail-group');
+            if (group) group.innerHTML = '';
+        }
+
+        // Animación secuencial de la partícula sobre cada <path> usando getPointAtLength
+        function animateAlongEdges(edgeSequence, onComplete) {
+            if (travelerAnim) cancelAnimationFrame(travelerAnim);
+            const dot = document.getElementById('map-traveler');
+            if (!edgeSequence.length) {
+                if (onComplete) onComplete();
+                return;
+            }
+
+            // Limpiar resaltado previo de curvas
+            document.querySelectorAll('.map-path-glow').forEach(p => p.classList.remove('traversed'));
+
+            let segIndex = 0;
+
+            function runSegment() {
+                if (segIndex >= edgeSequence.length) {
+                    clearTrail();
+                    if (onComplete) onComplete();
+                    return;
+                }
+
+                const seg = edgeSequence[segIndex];
+                const pathEl = document.getElementById(seg.edgeId);
+                if (!pathEl) {
+                    segIndex++;
+                    runSegment();
+                    return;
+                }
+
+                pathEl.classList.add('traversed');
+                const totalLen = pathEl.getTotalLength();
+                const duration = Math.max(360, Math.min(620, totalLen * 2.1));
+                const startTime = performance.now();
+
+                function step(now) {
+                    const rawP = Math.min(1, (now - startTime) / duration);
+                    // Suavizado cúbico (easeInOutCubic)
+                    const ease = rawP < 0.5
+                        ? 4 * rawP * rawP * rawP
+                        : 1 - Math.pow(-2 * rawP + 2, 3) / 2;
+
+                    const dist = seg.forward ? ease * totalLen : (1 - ease) * totalLen;
+                    const pt = pathEl.getPointAtLength(dist);
+
+                    dot.setAttribute('cx', pt.x);
+                    dot.setAttribute('cy', pt.y);
+                    updateTrail(pt.x, pt.y);
+
+                    if (rawP < 1) {
+                        travelerAnim = requestAnimationFrame(step);
+                    } else {
+                        currentTravelNode = seg.to;
+                        spawnNodeRipple(seg.to);
+                        segIndex++;
+                        runSegment();
+                    }
+                }
+                travelerAnim = requestAnimationFrame(step);
+            }
+
+            runSegment();
+        }
+
+        function stopAutoTour() {
+            tourPlaying = false;
+            if (tourTimeout) clearTimeout(tourTimeout);
+            const btn = document.getElementById('btn-play-tour');
+            if (btn) {
+                btn.classList.remove('playing');
+                btn.textContent = '▶ Reproducir recorrido';
+            }
+        }
+
+        function selectStage(key, fromTour = false) {
+            if (!fromTour) stopAutoTour();
+            activeStage = key;
+            const d = stageData[key];
+            if (!d) return;
+
+            document.querySelectorAll('.map-node').forEach(n => n.classList.toggle('active', n.dataset.stage === key));
+            document.getElementById('stage-kicker').textContent = d.kicker;
+            document.getElementById('stage-title').textContent = d.title;
+            document.getElementById('stage-summary').textContent = d.summary;
+            document.getElementById('stage-physics').textContent = d.physics;
+            document.getElementById('stage-particles').textContent = d.particles;
+            document.getElementById('stage-scale').textContent = d.scale;
+            document.getElementById('stage-analogy').textContent = d.analogy;
+
+            const route = findPathBFS(currentTravelNode, key);
+            if (route.length > 0) {
+                animateAlongEdges(route);
+            } else {
+                spawnNodeRipple(key);
+            }
+        }
+
+        document.querySelectorAll('.map-node').forEach(node => {
+            node.addEventListener('click', () => selectStage(node.dataset.stage));
+            node.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectStage(node.dataset.stage);
+                }
+            });
+        });
+
+        document.getElementById('btn-prev-stage').addEventListener('click', () => {
+            const idx = stageOrder.indexOf(activeStage);
+            selectStage(stageOrder[(idx - 1 + stageOrder.length) % stageOrder.length]);
+        });
+
+        document.getElementById('btn-next-stage').addEventListener('click', () => {
+            const idx = stageOrder.indexOf(activeStage);
+            selectStage(stageOrder[(idx + 1) % stageOrder.length]);
+        });
+
+        // Botón para reproducir el recorrido completo a lo largo de las curvas
+        document.getElementById('btn-play-tour').addEventListener('click', () => {
+            if (tourPlaying) {
+                stopAutoTour();
+                return;
+            }
+            tourPlaying = true;
+            const btn = document.getElementById('btn-play-tour');
+            btn.classList.add('playing');
+            btn.textContent = '■ Detener recorrido';
+
+            const tourSequence = ['nebula', 'blue', 'red', 'supernova', 'neutron', 'blackhole'];
+            let stepIdx = 0;
+
+            function nextTourStep() {
+                if (!tourPlaying || stepIdx >= tourSequence.length) {
+                    stopAutoTour();
+                    return;
+                }
+                const target = tourSequence[stepIdx];
+                selectStage(target, true);
+                stepIdx++;
+                tourTimeout = setTimeout(nextTourStep, 1850);
+            }
+
+            nextTourStep();
+        });
+
+        /* Zoológico Cósmico */
+        const zooData = {
+            primordial: {
+                kicker: 'ORIGEN: FLUCTUACIONES CUÁNTICAS TRAS EL BIG BANG',
+                title: 'Agujeros Negros Primordiales',
+                desc: 'Objetos hipotéticos que no nacen de estrellas, sino de fluctuaciones cuánticas de densidad extrema en el universo recién nacido. Podrían tener masas desde la de un asteroide hasta varias veces la del Sol, y se investigan como posibles candidatos a explicar parte de la materia oscura.'
+            },
+            stellar: {
+                kicker: 'MASA: 3 – 100 MASAS SOLARES',
+                title: 'Agujeros Negros Estelares',
+                desc: 'Son el resultado directo del colapso de estrellas masivas tras una supernova, así como de fusiones posteriores entre remanentes compactos. Su horizonte de sucesos mide apenas decenas de kilómetros, pero concentran varias veces la masa de nuestro Sol.'
+            },
+            intermediate: {
+                kicker: 'MASA: 10² – 10⁵ MASAS SOLARES',
+                title: 'Agujeros Negros de Masa Intermedia',
+                desc: 'El "eslabón perdido" de la astrofísica. Se cree que se forman en cúmulos estelares globulares muy densos mediante colisiones en cadena de estrellas masivas o fusiones sucesivas de agujeros negros estelares, sirviendo como semillas de los gigantes galácticos.'
+            },
+            supermassive: {
+                kicker: 'MASA: 10⁶ – 10¹⁰ MASAS SOLARES',
+                title: 'Agujeros Negros Supermasivos',
+                desc: 'Arquitectos gravitacionales situados en el corazón de casi todas las galaxias grandes, como Sagitario A* en la Vía Láctea (~4 millones de M☉) o M87* (~6 500 millones de M☉). Crecen durante miles de millones de años acretando gas y fusionándose cuando las galaxias chocan.'
+            }
+        };
+
+        document.querySelectorAll('.zoo-circle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.zoo;
+                document.querySelectorAll('.zoo-circle-btn').forEach(b => b.classList.toggle('active', b === btn));
+                document.getElementById('zoo-kicker').textContent = zooData[key].kicker;
+                document.getElementById('zoo-title').textContent = zooData[key].title;
+                document.getElementById('zoo-desc').textContent = zooData[key].desc;
+            });
+        });
+
+        /* =====================================================================
+           4. SECCIÓN 03: ANATOMÍA INTERACTIVA Y CALCULADOR CONTINUO r_s
+           ===================================================================== */
+        const anatomyData = {
+            accretion: {
+                title: 'Disco de Acreción y Límite ISCO (3 rₛ)',
+                desc: 'La materia capturada orbita en un disco plano a velocidades cercanas a la luz hasta alcanzar la órbita circular estable más interna (ISCO, a 3 rₛ). Más adentro de ese límite, ninguna órbita circular es estable y el gas se precipita en espiral emitiendo intensos rayos X.',
+                extra: 'Interacción relativista: El lente gravitacional curva la luz de la parte trasera del disco, haciéndola visible por encima y debajo de la sombra.'
+            },
+            photon: {
+                title: 'Esfera de Fotones (1.5 rₛ)',
+                desc: 'A 1.5 veces el radio de Schwarzschild, la gravedad curva tanto el espacio que los fotones pueden viajar en órbitas circulares inestables alrededor del agujero negro. Si te situaras allí y miraras de frente, verías la parte trasera de tu propia cabeza.',
+                extra: 'Dato clave: Esta región produce el anillo de luz delgado y brillante que rodea la sombra oscura en las imágenes del EHT.'
+            },
+            horizon: {
+                title: 'Horizonte de Sucesos (rₛ = 2GM / c²)',
+                desc: 'No es una superficie sólida, sino una frontera causal matemática. Al cruzarla, la curvatura del espaciotiempo inclina todos los conos de luz futuros hacia el centro: escapar requeriría superar la velocidad de la luz (c).',
+                extra: 'Dato clave: Una vez dentro, el centro del agujero negro deja de ser un lugar en el espacio y se convierte en tu futuro inevitable.'
+            },
+            singularity: {
+                title: 'La Singularidad Central',
+                desc: 'En la Relatividad General clásica, toda la masa colapsada se concentra en una región de curvatura infinita. Sin embargo, los físicos coinciden en que esto señala el límite de la teoría clásica y la necesidad de una futura gravedad cuántica.',
+                extra: 'Conexión con Partículas y Cosmología: Unificar la Relatividad General con la Mecánica Cuántica es el mayor reto abierto de la física moderna.'
+            },
+            jets: {
+                title: 'Chorros Relativistas (Jets)',
+                desc: 'Campos magnéticos retorcidos por la rotación del agujero negro y el disco de acreción aceleran partículas cargadas a velocidades cercanas a la luz, lanzándolas desde los polos a distancias de miles de años luz.',
+                extra: 'Ejemplo real: El agujero negro M87* expulsa un chorro relativista de plasma que atraviesa toda su galaxia anfitriona.'
+            }
+        };
+
+        function selectAnatomy(part) {
+            const d = anatomyData[part];
+            if (!d) return;
+            document.querySelectorAll('.anatomy-part, .anatomy-tabs .pill-tab[data-part]').forEach(el => {
+                el.classList.toggle('active', el.dataset.part === part);
+            });
+            document.getElementById('anat-title').textContent = d.title;
+            document.getElementById('anat-desc').textContent = d.desc;
+            document.getElementById('anat-extra').textContent = d.extra;
+        }
+
+        document.querySelectorAll('[data-part]').forEach(el => {
+            el.addEventListener('click', () => selectAnatomy(el.dataset.part));
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectAnatomy(el.dataset.part);
+                }
+            });
+        });
+
+        /* =====================================================================
+           4B. CALCULADOR INTERACTIVO DE RADIO DE SCHWARZSCHILD (r_s = 2GM / c²)
+           ===================================================================== */
+        const G_CONST = 6.67430e-11;
+        const C_LIGHT = 299792458;
+        const SOLAR_MASS = 1.98847e30;
+
+        const rsPresets = {
+            earth: {
+                key: 'earth',
+                log10M: 24.78,
+                massKg: 5.972e24,
+                massLabel: '5.97 × 10²⁴ kg',
+                analogy: 'El tamaño de una canica pequeña'
+            },
+            sun: {
+                key: 'sun',
+                log10M: 30.30,
+                massKg: SOLAR_MASS,
+                massLabel: '1.99 × 10³⁰ kg (1 M☉)',
+                analogy: 'El ancho de una localidad pequeña de Bogotá'
+            },
+            sgra: {
+                key: 'sgra',
+                log10M: 36.92,
+                massKg: 4.15e6 * SOLAR_MASS,
+                massLabel: '4.15 millones M☉',
+                analogy: '~17 veces el radio de nuestro Sol'
+            },
+            m87: {
+                key: 'm87',
+                log10M: 40.11,
+                massKg: 6.5e9 * SOLAR_MASS,
+                massLabel: '6 500 millones M☉',
+                analogy: 'Más ancho que todo el Sistema Solar (~128 UA)'
+            }
+        };
+
+        function formatSciMass(massKg) {
+            const solarRatio = massKg / SOLAR_MASS;
+            if (solarRatio >= 1e9) return `${(solarRatio / 1e9).toFixed(2)} mil millones M☉`;
+            if (solarRatio >= 1e6) return `${(solarRatio / 1e6).toFixed(2)} millones M☉`;
+            if (solarRatio >= 0.5) return `${solarRatio.toLocaleString('es-CO', { maximumFractionDigits: 1 })} M☉`;
+            const exp = Math.floor(Math.log10(massKg));
+            const mantissa = massKg / Math.pow(10, exp);
+            return `${mantissa.toFixed(2)} × 10^${exp} kg`;
+        }
+
+        function formatRadiusMeters(meters) {
+            if (meters < 0.01) return `${(meters * 1000).toFixed(2)} mm`;
+            if (meters < 1) return `${(meters * 100).toFixed(2)} cm`;
+            if (meters < 1000) return `${meters.toFixed(2)} m`;
+            const km = meters / 1000;
+            if (km < 1e6) return `${km.toLocaleString('es-CO', { maximumFractionDigits: 2 })} km`;
+            const mKm = km / 1e6;
+            if (mKm < 1500) return `${mKm.toLocaleString('es-CO', { maximumFractionDigits: 2 })} millones km`;
+            const au = meters / 1.495978707e11;
+            return `${au.toLocaleString('es-CO', { maximumFractionDigits: 1 })} UA (${(mKm / 1000).toFixed(2)} mil mill. km)`;
+        }
+
+        function getRadiusAnalogy(meters) {
+            if (meters < 0.02) return 'El tamaño de una canica o una moneda pequeña';
+            if (meters < 1) return 'Comparable a un balón de fútbol o una rueda';
+            if (meters < 100) return 'Como un edificio o una cancha de fútbol';
+            if (meters < 5000) return 'Del tamaño de un barrio o una pequeña localidad';
+            if (meters < 50000) return 'Comparable a toda el área urbana de Bogotá';
+            if (meters < 1.5e7) return 'Similar al tamaño de un planeta rocoso o gaseoso';
+            if (meters < 1e9) return 'Del orden del tamaño de una estrella como el Sol';
+            if (meters < 1.5e11) return 'Una fracción de la órbita de la Tierra alrededor del Sol';
+            if (meters < 6e12) return 'Comparable a las órbitas de los planetas exteriores';
+            return 'Más grande que todo nuestro Sistema Solar';
+        }
+
+        function updateRsCalculator(config) {
+            const slider = document.getElementById('rs-mass-slider');
+            const sliderLabel = document.getElementById('rs-slider-label');
+            const massEl = document.getElementById('rs-mass');
+            const radiusEl = document.getElementById('rs-radius');
+            const analogyEl = document.getElementById('rs-analogy');
+            if (!slider || !massEl || !radiusEl || !analogyEl) return;
+
+            const logVal = typeof config === 'number' ? config : config.log10M;
+            const massKg = typeof config === 'number' ? Math.pow(10, logVal) : config.massKg;
+            const rsMeters = (2 * G_CONST * massKg) / (C_LIGHT * C_LIGHT);
+
+            slider.value = logVal.toFixed(2);
+            if (sliderLabel) sliderLabel.textContent = `10^${logVal.toFixed(2)} kg`;
+
+            massEl.textContent = (typeof config === 'object' && config.massLabel)
+                ? config.massLabel
+                : formatSciMass(massKg);
+            radiusEl.textContent = formatRadiusMeters(rsMeters);
+            analogyEl.textContent = (typeof config === 'object' && config.analogy)
+                ? config.analogy
+                : getRadiusAnalogy(rsMeters);
+
+            document.querySelectorAll('[data-rs]').forEach(btn => {
+                btn.classList.toggle('active', typeof config === 'object' && btn.dataset.rs === config.key);
+            });
+        }
+
+        document.querySelectorAll('[data-rs]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const preset = rsPresets[btn.dataset.rs];
+                if (preset) updateRsCalculator(preset);
+            });
+        });
+
+        const rsMassSlider = document.getElementById('rs-mass-slider');
+        if (rsMassSlider) {
+            rsMassSlider.addEventListener('input', (e) => {
+                updateRsCalculator(parseFloat(e.target.value));
+            });
+        }
+
+        /* =====================================================================
+           5. SECCIÓN 04: LABORATORIO DE DILATACIÓN TEMPORAL GRAVITACIONAL
+           ===================================================================== */
+        let clockFarSeconds = 0;
+        let clockNearSeconds = 0;
+        let lastClockFrame = null;
+        let currentDilationRatio = Math.sqrt(1 - 1 / 6.0);
+
+        function updateDilationUI() {
+            const slider = document.getElementById('horizon-slider');
+            if (!slider) return;
+
+            const r = parseFloat(slider.value);
+            horizonRsFactor = r;
+
+            // Ecuación exacta de Schwarzschild: Δt₀ / Δt = √(1 - r_s / r)
+            currentDilationRatio = Math.sqrt(Math.max(0.0001, 1 - 1 / r));
+            const timeFactor = 1 / currentDilationRatio;
+            const redshift = timeFactor - 1;
+
+            const distDisplay = document.getElementById('slider-dist-display');
+            if (distDisplay) distDisplay.innerHTML = `${r.toFixed(3)} r<sub>s</sub>`;
+
+            const telFactor = document.getElementById('tel-factor');
+            const telRedshift = document.getElementById('tel-redshift');
+            const telHuman = document.getElementById('tel-human');
+            const analogyEl = document.getElementById('analogy-live');
+            const marker = document.getElementById('spectrum-marker');
+            const dialNear = document.getElementById('dial-near');
+
+            if (telFactor) telFactor.textContent = `${timeFactor.toFixed(2)}×`;
+            if (telRedshift) telRedshift.textContent = redshift.toFixed(2);
+            if (telHuman) {
+                telHuman.textContent = timeFactor >= 24
+                    ? `${(timeFactor / 24).toFixed(2)} días`
+                    : `${timeFactor.toFixed(2)} horas`;
+            }
+
+            // Posición del marcador en la barra de corrimiento al rojo gravitacional
+            if (marker) {
+                const pct = Math.min(96, Math.max(6, 6 + (Math.log10(1 + redshift * 6) / Math.log10(1 + 13.2 * 6)) * 90));
+                marker.style.left = `${pct.toFixed(1)}%`;
+            }
+
+            // Color dinámico del reloj cercano según el redshift
+            if (dialNear) {
+                let color = '#8EEAFF';
+                let glow = 'rgba(142, 234, 255, 0.25)';
+                if (r <= 1.2) {
+                    color = '#FF5247';
+                    glow = 'rgba(255, 82, 71, 0.42)';
+                } else if (r <= 2.5) {
+                    color = '#FF6B5B';
+                    glow = 'rgba(255, 107, 91, 0.34)';
+                } else if (r <= 6.5) {
+                    color = '#F9CB6F';
+                    glow = 'rgba(249, 203, 111, 0.28)';
+                }
+                dialNear.style.setProperty('--redshift-color', color);
+                dialNear.style.setProperty('--redshift-glow', glow);
+            }
+
+            if (analogyEl) {
+                if (r > 9) {
+                    analogyEl.textContent = `"A ${r.toFixed(2)} rₛ estás en una órbita relativamente segura: el tiempo se desacelera apenas un ${(100 * (1 - currentDilationRatio)).toFixed(1)}% frente a la nave lejana."`;
+                } else if (r > 3) {
+                    analogyEl.textContent = `"A ${r.toFixed(2)} rₛ la gravedad ya curva notoriamente el tiempo: cada hora tuya equivale a ${timeFactor.toFixed(2)} horas en la nave lejana."`;
+                } else if (r > 1.35) {
+                    analogyEl.textContent = `"Cerca de la esfera de fotones (${r.toFixed(2)} rₛ), tu reloj marcha visiblemente más lento y la luz que emites se desplaza hacia el rojo intenso."`;
+                } else {
+                    analogyEl.textContent = `"Al borde extremo (${r.toFixed(3)} rₛ), tu reloj casi se detiene para el observador lejano: 1 hora tuya equivale a ${timeFactor.toFixed(2)} horas afuera."`;
+                }
+            }
+
+            document.querySelectorAll('[data-preset]').forEach(btn => {
+                btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.preset) - r) < 0.01);
+            });
+        }
+
+        function animateClocks(timestamp) {
+            if (lastClockFrame === null) lastClockFrame = timestamp;
+            const dt = Math.min(0.1, (timestamp - lastClockFrame) / 1000);
+            lastClockFrame = timestamp;
+
+            clockFarSeconds += dt;
+            clockNearSeconds += dt * currentDilationRatio;
+
+            // Rotación de 36°/s para que la diferencia entre relojes sea clara al instante
+            const farAngle = (clockFarSeconds * 36) % 360;
+            const nearAngle = (clockNearSeconds * 36) % 360;
+
+            const handFar = document.getElementById('hand-far');
+            const handNear = document.getElementById('hand-near');
+            const valFar = document.getElementById('val-far');
+            const valNear = document.getElementById('val-near');
+
+            if (handFar) handFar.style.transform = `translateX(-50%) rotate(${farAngle.toFixed(2)}deg)`;
+            if (handNear) handNear.style.transform = `translateX(-50%) rotate(${nearAngle.toFixed(2)}deg)`;
+            if (valFar) valFar.textContent = `${clockFarSeconds.toFixed(2)} s`;
+            if (valNear) valNear.textContent = `${clockNearSeconds.toFixed(2)} s`;
+
+            requestAnimationFrame(animateClocks);
+        }
+
+        const horizonSlider = document.getElementById('horizon-slider');
+        if (horizonSlider) {
+            horizonSlider.addEventListener('input', updateDilationUI);
+        }
+
+        document.querySelectorAll('[data-preset]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (horizonSlider) {
+                    horizonSlider.value = btn.dataset.preset;
+                    updateDilationUI();
+                }
+            });
+        });
+
+        /* =====================================================================
+           6. GESTOR DE IMÁGENES NASA, PANEL DESLIZANTE Y RESPALDOS VISUALES
+           ===================================================================== */
+        const nasaAssets = [
+            { key: 'M87', label: 'M87* · Sombra del agujero negro (EHT)' },
+            { key: 'bh_accretiondisk_sim_stationary_websize', label: 'Simulación · Disco de acreción' },
+            { key: 'blackholebinarysimulation_face-on_full', label: 'Simulación · Agujeros negros binarios' },
+            { key: 'STScI-01JKRE49KTYCT51BWW1H4M1BH4', label: 'STScI · Formación estelar' },
+            { key: 'PIA16695', label: 'PIA16695 · Entorno energético y chorros' }
+        ];
+
+        const nasaLoadedState = {};
+
+        function updateNasaDrawerStatus() {
+            const listEl = document.getElementById('nasa-file-list');
+            const countEl = document.getElementById('nasa-count');
+            const loadedCount = nasaAssets.filter(a => nasaLoadedState[a.key]).length;
+
+            if (countEl) countEl.textContent = String(loadedCount);
+            if (!listEl) return;
+
+            listEl.innerHTML = '';
+            nasaAssets.forEach(asset => {
+                const li = document.createElement('li');
+                li.className = 'nasa-file-item';
+                const isLoaded = Boolean(nasaLoadedState[asset.key]);
+                li.innerHTML = `
+                    <span title="${asset.key}">${asset.label}</span>
+                    <span class="nasa-status-badge ${isLoaded ? 'loaded' : ''}">${isLoaded ? 'Cargada ✓' : 'Visualización'}</span>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        function drawNasaFallbackCanvas(slotKey, container) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 720;
+            canvas.height = slotKey === 'M87' || slotKey === 'STScI-01JKRE49KTYCT51BWW1H4M1BH4' ? 720 : 450;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            ctx.fillStyle = '#03050B';
+            ctx.fillRect(0, 0, w, h);
+
+            // Estrellas de fondo sutiles
+            for (let i = 0; i < 90; i++) {
+                const sx = ((i * 197) % w);
+                const sy = ((i * 313) % h);
+                ctx.fillStyle = `rgba(248, 245, 238, ${0.15 + (i % 5) * 0.12})`;
+                ctx.beginPath();
+                ctx.arc(sx, sy, (i % 3) * 0.6 + 0.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            if (slotKey === 'M87') {
+                // Anillo asimétrico dorado/naranja estilo Event Horizon Telescope
+                const glow = ctx.createRadialGradient(cx, cy + 28, 70, cx, cy, 260);
+                glow.addColorStop(0, 'rgba(255, 210, 120, 0.92)');
+                glow.addColorStop(0.32, 'rgba(235, 110, 28, 0.72)');
+                glow.addColorStop(0.65, 'rgba(130, 32, 10, 0.22)');
+                glow.addColorStop(1, 'rgba(3, 5, 11, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 260, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#020205';
+                ctx.beginPath();
+                ctx.arc(cx, cy - 8, 96, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (slotKey === 'bh_accretiondisk_sim_stationary_websize') {
+                // Disco de acreción relativista con arcos lensed superior e inferior
+                const halo = ctx.createRadialGradient(cx - 40, cy, 35, cx, cy, 240);
+                halo.addColorStop(0, 'rgba(255, 224, 150, 0.65)');
+                halo.addColorStop(0.45, 'rgba(249, 165, 65, 0.25)');
+                halo.addColorStop(1, 'rgba(3, 5, 11, 0)');
+                ctx.fillStyle = halo;
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.strokeStyle = 'rgba(255, 226, 158, 0.85)';
+                ctx.lineWidth = 10;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 106, Math.PI, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(249, 170, 75, 0.55)';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 104, 0, Math.PI);
+                ctx.stroke();
+
+                ctx.fillStyle = '#000000';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 82, 0, Math.PI * 2);
+                ctx.fill();
+
+                const diskGrad = ctx.createLinearGradient(cx - 260, cy, cx + 260, cy);
+                diskGrad.addColorStop(0, 'rgba(255, 245, 210, 0.95)');
+                diskGrad.addColorStop(0.45, 'rgba(249, 190, 90, 0.85)');
+                diskGrad.addColorStop(1, 'rgba(180, 62, 22, 0.45)');
+                ctx.strokeStyle = diskGrad;
+                ctx.lineWidth = 14;
+                ctx.beginPath();
+                ctx.ellipse(cx, cy + 6, 245, 34, -0.06, 0, Math.PI * 2);
+                ctx.stroke();
+            } else if (slotKey === 'blackholebinarysimulation_face-on_full') {
+                // Fusión de binarios con espirales y ondas gravitacionales
+                for (let r = 80; r <= 260; r += 45) {
+                    ctx.strokeStyle = 'rgba(142, 234, 255, 0.16)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                const drawHole = (hx, hy, rad, tint) => {
+                    const g = ctx.createRadialGradient(hx, hy, rad * 0.9, hx, hy, rad * 2.6);
+                    g.addColorStop(0, tint);
+                    g.addColorStop(1, 'rgba(3, 5, 11, 0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(hx, hy, rad * 2.6, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#000000';
+                    ctx.beginPath();
+                    ctx.arc(hx, hy, rad, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = tint;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                };
+
+                drawHole(cx - 95, cy - 28, 46, 'rgba(249, 203, 111, 0.85)');
+                drawHole(cx + 95, cy + 32, 34, 'rgba(142, 234, 255, 0.85)');
+            } else if (slotKey === 'STScI-01JKRE49KTYCT51BWW1H4M1BH4') {
+                // Nebulosa de formación estelar en tonos cian, índigo y oro
+                const neb1 = ctx.createRadialGradient(cx - 80, cy - 60, 20, cx - 80, cy - 60, 320);
+                neb1.addColorStop(0, 'rgba(142, 234, 255, 0.55)');
+                neb1.addColorStop(0.5, 'rgba(42, 92, 165, 0.35)');
+                neb1.addColorStop(1, 'rgba(3, 5, 11, 0)');
+                ctx.fillStyle = neb1;
+                ctx.fillRect(0, 0, w, h);
+
+                const neb2 = ctx.createRadialGradient(cx + 95, cy + 75, 25, cx + 95, cy + 75, 290);
+                neb2.addColorStop(0, 'rgba(249, 203, 111, 0.55)');
+                neb2.addColorStop(0.5, 'rgba(195, 86, 52, 0.28)');
+                neb2.addColorStop(1, 'rgba(3, 5, 11, 0)');
+                ctx.fillStyle = neb2;
+                ctx.fillRect(0, 0, w, h);
+            } else {
+                // PIA16695: Chorros polares energéticos y disco inclinado
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-0.35);
+
+                const jetGrad = ctx.createLinearGradient(0, -240, 0, 240);
+                jetGrad.addColorStop(0, 'rgba(142, 234, 255, 0)');
+                jetGrad.addColorStop(0.5, 'rgba(142, 234, 255, 0.85)');
+                jetGrad.addColorStop(1, 'rgba(142, 234, 255, 0)');
+                ctx.fillStyle = jetGrad;
+                ctx.beginPath();
+                ctx.moveTo(-6, 0);
+                ctx.lineTo(-28, -240);
+                ctx.lineTo(28, -240);
+                ctx.lineTo(6, 0);
+                ctx.lineTo(28, 240);
+                ctx.lineTo(-28, 240);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(249, 203, 111, 0.85)';
+                ctx.lineWidth = 10;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 175, 42, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#000000';
+                ctx.beginPath();
+                ctx.arc(0, 0, 48, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            container.innerHTML = '';
+            container.appendChild(canvas);
+        }
+
+        function mountImageInSlot(slotKey, srcUrl, altText) {
+            const containers = document.querySelectorAll(`[data-nasa-slot="${slotKey}"]`);
+            if (!containers.length) return;
+            containers.forEach(container => {
+                const img = document.createElement('img');
+                img.src = srcUrl;
+                img.alt = altText || slotKey;
+                img.loading = 'lazy';
+                container.innerHTML = '';
+                container.appendChild(img);
+            });
+            nasaLoadedState[slotKey] = true;
+            updateNasaDrawerStatus();
+        }
+
+        function tryAutoLoadNasaAsset(asset) {
+            const folders = ['./imagenes/', './'];
+            const exts = ['jpg', 'png', 'webp', 'jpeg', 'gif'];
+            const candidates = [];
+
+            folders.forEach(folder => {
+                exts.forEach(ext => candidates.push(`${folder}${asset.key}.${ext}`));
+            });
+
+            let idx = 0;
+            function tryNext() {
+                if (idx >= candidates.length || nasaLoadedState[asset.key]) return;
+                const url = candidates[idx++];
+                const probe = new Image();
+                probe.onload = () => mountImageInSlot(asset.key, url, asset.label);
+                probe.onerror = () => tryNext();
+                probe.src = url;
+            }
+            tryNext();
+        }
+
+        function initNasaImages() {
+            try {
+                nasaAssets.forEach(asset => {
+                    const containers = document.querySelectorAll(`[data-nasa-slot="${asset.key}"]`);
+                    containers.forEach(container => drawNasaFallbackCanvas(asset.key, container));
+                    tryAutoLoadNasaAsset(asset);
+                });
+                updateNasaDrawerStatus();
+            } catch (err) {
+                console.error('Error inicializando imágenes NASA:', err);
+            }
+        }
+
+        // Controles del panel deslizable de imágenes NASA
+        const nasaDrawer = document.getElementById('nasa-drawer');
+        const openDrawerBtn = document.getElementById('open-nasa-drawer');
+        const closeDrawerBtn = document.getElementById('close-nasa-drawer');
+        const nasaFileInput = document.getElementById('nasa-file-input');
+
+        function toggleNasaDrawer(open) {
+            if (!nasaDrawer) return;
+            nasaDrawer.classList.toggle('open', open);
+            nasaDrawer.setAttribute('aria-hidden', String(!open));
+        }
+
+        if (openDrawerBtn) openDrawerBtn.addEventListener('click', () => toggleNasaDrawer(true));
+        if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', () => toggleNasaDrawer(false));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && nasaDrawer && nasaDrawer.classList.contains('open')) {
+                toggleNasaDrawer(false);
+            }
+        });
+
+        if (nasaFileInput) {
+            nasaFileInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []);
+                files.forEach(file => {
+                    const lowerName = file.name.toLowerCase();
+                    const matched = nasaAssets.find(asset => lowerName.includes(asset.key.toLowerCase()));
+                    if (matched) {
+                        const objectUrl = URL.createObjectURL(file);
+                        mountImageInSlot(matched.key, objectUrl, matched.label);
+                    }
+                });
+            });
+        }
+
+        /* =====================================================================
+           7. INICIALIZACIÓN GLOBAL
+           ===================================================================== */
+        window.addEventListener('resize', resizeBg);
+        window.onload = function () {
+            resizeBg();
+            updateRsCalculator(rsPresets.earth);
+            updateDilationUI();
+            initNasaImages();
+            requestAnimationFrame(animateCosmos);
+            requestAnimationFrame(animateClocks);
+        };
+    </script>
+</body>
+</html>
